@@ -1,0 +1,6 @@
+{
+  "name": "painel-comissoes-teste",
+  "private": true,
+  "description": "Teste do painel de comissões fora do Claude (Playwright já instalado no ambiente)",
+  "dependencies": { "d3": "7.9.0" }
+}

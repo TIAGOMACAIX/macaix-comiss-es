@@ -1,0 +1,25 @@
+# Fora do git: extratos, exports do WhatsApp, áudios, transcrições e qualquer tabela com nome ou CPF de cliente.
+# Esses arquivos ficam no Drive, pasta "Comissões – dados brutos".
+dados/
+saida/
+# por segurança, os mesmos tipos fora dessas pastas
+*.pdf
+*.zip
+*.opus
+*.ogg
+*.m4a
+*.mp3
+*.wav
+*.vcf
+*.jpg
+*.jpeg
+*.png
+*.csv
+*.xlsx
+*.txt
+*.json
+!painel/teste/package.json
+!painel/teste/package-lock.json
+node_modules/
+__pycache__/
+.env

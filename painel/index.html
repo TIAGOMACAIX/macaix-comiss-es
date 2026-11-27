@@ -1,0 +1,2030 @@
+<meta name="dash-one-writer">
+<style>
+/* Layout: cabeçalho com a conclusão, as duas operações lado a lado, a conferência, uma seção por operação, pontos de atenção e o detalhe NF a NF. */
+.b2b { display: flex; flex-direction: column; gap: calc(var(--cds-gap-xl) * 1.5); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+.b2b *, .b2b *::before, .b2b *::after { box-sizing: border-box; }
+.b2b p { margin: 0; }
+.b2b-head { display: flex; flex-direction: column; gap: var(--cds-gap-sm); max-width: 74ch; }
+.b2b-eyebrow { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .07em; text-transform: uppercase; }
+.b2b-title { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: calc(var(--cds-font-size-title) * 1.2); line-height: 1.12; text-wrap: balance; }
+.b2b-lead { font-size: var(--cds-font-size-body); line-height: 1.6; }
+.b2b-lead b, .b2b-n { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
+.b2b-meta { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; }
+.b2b-section { display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
+.b2b-section-head { display: flex; align-items: baseline; gap: var(--cds-gap-sm); flex-wrap: wrap; }
+.b2b-h2 { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.2; text-wrap: balance; }
+.b2b-h3 { margin: 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); text-wrap: balance; }
+.b2b-chip { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 1px 9px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.b2b-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
+.b2b-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--cds-gap-sm); flex-wrap: wrap; }
+.b2b-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; }
+
+/* Abas */
+.b2b-tabs { display: flex; gap: var(--cds-gap-xs); border-bottom: 1px solid var(--color-border-line); flex-wrap: wrap; }
+.b2b-tab { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: var(--cds-pad-sm) var(--cds-pad-md); font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg-muted); cursor: pointer; }
+.b2b-tab:hover { color: var(--color-fg); }
+.b2b-tab[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.b2b-tab:focus-visible { outline: 2px solid var(--color-border-line); outline-offset: 2px; }
+.b2b-page { display: flex; flex-direction: column; gap: calc(var(--cds-gap-xl) * 1.5); min-width: 0; }
+.b2b-page[hidden] { display: none; }
+.b2b-empty { align-items: flex-start; gap: var(--cds-gap-xs); border-style: dashed; }
+.b2b-empty p { font-size: var(--cds-font-size-body); line-height: 1.5; }
+
+/* As duas operações */
+.b2b-ops { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: var(--cds-gap-md); }
+.b2b-op-label { display: flex; align-items: baseline; gap: var(--cds-gap-sm); flex-wrap: wrap; }
+.b2b-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: calc(var(--cds-font-size-title) * 1.35); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.b2b-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: var(--cds-gap-md) var(--cds-gap-lg); margin: 0; }
+.b2b-kpi { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.b2b-kpi dt { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.b2b-kpi dd { margin: 0; font-size: var(--cds-font-size-heading); font-variant-numeric: tabular-nums; line-height: 1.25; }
+.b2b-kpi .b2b-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.4; }
+
+/* Conferência */
+.b2b-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); }
+.b2b-check { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--cds-gap-xs) var(--cds-gap-lg); padding: var(--cds-pad-md) var(--cds-pad-lg); align-items: start; }
+.b2b-check + .b2b-check { border-top: 1px solid var(--color-border-line); }
+.b2b-check-body { display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+.b2b-check-title { display: flex; align-items: center; gap: var(--cds-gap-sm); flex-wrap: wrap; }
+.b2b-check-body p { font-size: var(--cds-font-size-body); line-height: 1.5; color: var(--color-fg-muted); max-width: 72ch; }
+.b2b-check-body .b2b-nfs { font-size: var(--cds-font-size-caption); color: var(--color-fg); font-variant-numeric: tabular-nums; }
+.b2b-check-val { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
+.b2b-check-val b { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.b2b-check-val span { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); white-space: nowrap; }
+.b2b-pill { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+.b2b-pill.is-bad { color: var(--color-bad); background: color-mix(in srgb, var(--color-bad) 13%, transparent); }
+.b2b-pill.is-warn { color: var(--color-warn); background: color-mix(in srgb, var(--color-warn) 15%, transparent); }
+.b2b-pill.is-bad2 { color: var(--color-bad); background: color-mix(in srgb, var(--color-bad) 13%, transparent); }
+.b2b-pill.is-ok { color: var(--color-ok); background: color-mix(in srgb, var(--color-ok) 13%, transparent); }
+.b2b-table td.wrap-s { white-space: normal; min-width: 150px; }
+.b2b-pill.is-info { color: var(--color-fg-muted); background: color-mix(in srgb, var(--color-fg-muted) 12%, transparent); }
+@media (max-width: 520px) { .b2b-check { grid-template-columns: 1fr; } .b2b-check-val { align-items: flex-start; text-align: left; flex-direction: row; gap: var(--cds-gap-sm); align-items: baseline; } }
+
+/* Seções por operação */
+.b2b-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: var(--cds-gap-md); align-items: start; }
+.b2b-col { display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
+.b2b-card-head .dash-select { max-width: 100%; }
+.b2b-bar-sub { color: var(--color-fg-muted); }
+.b2b-legend { display: flex; gap: var(--cds-gap-md); flex-wrap: wrap; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.b2b-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.b2b-sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; background: var(--cds-chart-muted); }
+.b2b-sw.is-alert { background: var(--color-warn); }
+
+/* Barras (desenhadas pelo script) */
+.b2b-bars { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 60px; }
+.b2b-bar { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr) auto; align-items: center; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); border-radius: 4px; padding: 2px 4px; outline: none; }
+.b2b-bar:hover, .b2b-bar:focus-visible { background: color-mix(in srgb, var(--color-fg) 6%, transparent); }
+.b2b-bar:focus-visible { box-shadow: 0 0 0 2px var(--color-border-line); }
+.b2b-bar-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.b2b-bar-track { height: 12px; border-radius: 3px; background: color-mix(in srgb, var(--color-fg) 5%, transparent); overflow: hidden; }
+.b2b-bar-fill { height: 100%; border-radius: 3px; }
+.b2b-bar-val { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--color-fg-muted); }
+.b2b-bar-val b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.b2b-mix { position: relative; display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-height: 60px; }
+.b2b-mix-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--cds-gap-sm); align-items: center; font-size: var(--cds-font-size-caption); border-radius: 4px; padding: 2px 4px; outline: none; }
+.b2b-mix-row:hover, .b2b-mix-row:focus-visible { background: color-mix(in srgb, var(--color-fg) 6%, transparent); }
+.b2b-mix-bars { display: flex; flex-direction: column; gap: 3px; }
+.b2b-mix-line { display: grid; grid-template-columns: minmax(0, 1fr) 46px; gap: var(--cds-gap-sm); align-items: center; }
+.b2b-mix-line .b2b-bar-track { height: 9px; }
+.b2b-mix-line span { font-variant-numeric: tabular-nums; text-align: right; color: var(--color-fg-muted); }
+.b2b-tip { position: absolute; z-index: 5; max-width: 280px; padding: var(--cds-pad-sm) var(--cds-pad-md); background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); font-size: var(--cds-font-size-caption); line-height: 1.5; pointer-events: none; }
+.b2b-tip strong { display: block; font-weight: var(--cds-font-weight-medium); }
+.b2b-tip span { display: block; color: var(--cds-text-secondary); font-variant-numeric: tabular-nums; }
+
+/* Tabelas */
+.b2b-scroll { overflow-x: auto; min-width: 0; }
+.b2b-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.b2b-table th { text-align: right; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.b2b-table td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.b2b-table th.l, .b2b-table td.l { text-align: left; }
+.b2b-table td.wrap { white-space: normal; min-width: 220px; }
+.b2b-table tr.is-alert td { background: color-mix(in srgb, var(--color-warn) 9%, transparent); }
+.b2b-table tr.is-off td { color: var(--color-fg-muted); }
+.b2b-table td.neg { color: var(--color-bad); }
+.b2b-table td.ok { color: var(--color-ok); }
+.flp-head { justify-content: space-between; }
+.flp-per { display: inline-flex; align-items: center; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.flp-top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--cds-gap-md); }
+@media (max-width: 760px) { .flp-top { grid-template-columns: 1fr; } }
+.flp-fat-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cds-gap-lg); }
+.flp-var { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.flp-var.up { color: var(--color-ok); } .flp-var.down { color: var(--color-bad); }
+.flp-donut-wrap { display: flex; align-items: center; gap: var(--cds-gap-lg); flex-wrap: wrap; }
+.flp-donut { width: 132px; height: 132px; flex: none; }
+.flp-donut-n { font-size: 24px; fill: var(--color-fg); font-variant-numeric: tabular-nums; }
+.flp-donut-l { font-size: 11px; fill: var(--color-fg-muted); letter-spacing: .06em; }
+.flp-leg { display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
+.flp-leg-row { display: grid; grid-template-columns: 10px auto auto auto; grid-template-rows: auto auto; column-gap: 8px; align-items: baseline; }
+.flp-leg-row .b2b-sw { align-self: center; }
+.flp-leg-nome { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.flp-leg-row b { font-size: var(--cds-font-size-heading); font-weight: 400; font-variant-numeric: tabular-nums; }
+.flp-leg-pct { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.flp-leg-sub { grid-column: 2 / -1; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.flp-mix-cell { min-width: 170px; }
+.flp-mix-cell { display: table-cell; }
+.flp-mix-track { display: inline-block; vertical-align: middle; width: 110px; height: 10px; border-radius: 3px; background: color-mix(in srgb, var(--color-fg) 6%, transparent); overflow: hidden; margin-right: 8px; }
+.flp-mix-fill { display: block; height: 100%; border-radius: 3px; }
+.flp-mix-pct { font-variant-numeric: tabular-nums; }
+.flp-top-chip { font-size: 11px; padding: 0 6px; }
+.flp-col.is-dim { opacity: .35; }
+.flp-ac-lines { margin: var(--cds-gap-sm) 0 0; display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--color-border-line); padding-top: var(--cds-gap-sm); }
+.flp-ac-lines > div { display: flex; justify-content: space-between; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); }
+.flp-ac-lines dt { color: var(--color-fg-muted); } .flp-ac-lines dd { margin: 0; font-variant-numeric: tabular-nums; }
+.flp-ac-link { margin-top: auto; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.flp-col.is-sel .flp-col-val { font-weight: var(--cds-font-weight-medium); }
+.flp-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: var(--cds-gap-md); }
+.flp-hero-card { gap: 6px; text-decoration: none; color: inherit; }
+.flp-hero-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .04em; text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
+.flp-hero-num { font-family: var(--font-anthropic-serif); font-size: calc(var(--cds-font-size-title) * 1.6); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.flp-hero-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; }
+.flp-hero-acerto { border-color: color-mix(in srgb, var(--color-warn) 45%, var(--color-border-line)); }
+.flp-hero-acerto:hover, .flp-hero-acerto:focus-visible { background: color-mix(in srgb, var(--color-fg) 3%, var(--color-panel)); }
+.flp-split { display: flex; gap: 2px; height: 10px; border-radius: 4px; overflow: hidden; margin: 2px 0; }
+.flp-split span { display: block; height: 100%; }
+.flp-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: var(--cds-gap-md) var(--cds-gap-lg); margin: 0; }
+.flp-strip > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.flp-strip dt { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.flp-strip dd { margin: 0; font-size: var(--cds-font-size-heading); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.flp-strip > div > span { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.4; }
+.flp-cols { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--cds-gap-lg); align-items: end; height: 230px; padding-top: 6px; border-bottom: 1px solid var(--color-border-line); }
+.flp-col { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; height: 100%; min-width: 0; outline: none; border-radius: 4px; }
+.flp-col:hover .flp-stack, .flp-col:focus-visible .flp-stack { filter: brightness(1.06); }
+.flp-col-val { text-align: center; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; color: var(--color-fg); margin-bottom: 4px; white-space: nowrap; }
+.flp-stack { display: flex; flex-direction: column-reverse; gap: 2px; width: min(64px, 100%); margin: 0 auto; }
+.flp-stack span { display: block; }
+.flp-stack span:last-child { border-radius: 4px 4px 0 0; }
+.flp-col-lab { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--cds-gap-lg); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-align: center; margin-top: 6px; }
+.flp-sku .b2b-bar { grid-template-columns: 124px minmax(0, 1fr) auto; }
+.flp-sku .b2b-bar-track { display: flex; gap: 2px; background: none; height: 14px; }
+.flp-sku .b2b-bar-track span { display: block; height: 100%; }
+.flp-sku .b2b-bar-track span:last-child { border-radius: 0 4px 4px 0; }
+.flp-tabela summary { cursor: pointer; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.flp-tabela[open] summary { margin-bottom: var(--cds-gap-sm); }
+.flp-divisor { display: flex; align-items: baseline; gap: var(--cds-gap-sm); flex-wrap: wrap; padding-top: var(--cds-gap-lg); border-top: 1px solid var(--color-border-line); }
+.flp-sub-h { font-size: var(--cds-font-size-heading); }
+.b2b-calc tr.is-sum td { font-weight: var(--cds-font-weight-medium); border-top: 2px solid var(--color-fg-muted); }
+.b2b-calc tr.is-sub td { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); padding-bottom: 14px; }
+.b2b-calc tr.is-paid td { color: var(--color-fg-muted); }
+.b2b-conta, .b2b-meia { max-width: 760px; }
+.b2b-conta td { font-size: var(--cds-font-size-body); padding: 8px 10px; }
+.b2b-conta tr.is-grupo td { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); text-transform: uppercase; letter-spacing: .05em; border-bottom: none; padding-top: 16px; }
+.b2b-conta tr.is-saldo td { font-weight: 700; font-size: var(--cds-font-size-heading); border-top: 2px solid var(--color-fg); border-bottom: none; padding-top: 12px; }
+.b2b-conta tr.is-saldo td.sub { font-size: var(--cds-font-size-body); font-weight: 400; color: var(--color-fg-muted); }
+.b2b-conta td.sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); white-space: normal; }
+.b2b-filter { display: flex; align-items: center; flex-wrap: wrap; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+
+/* Pontos de atenção */
+.b2b-alerts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: var(--cds-gap-md); }
+.b2b-alert-fig { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.b2b-alert-fig.is-bad { color: var(--color-bad); }
+.b2b-alert-fig.is-warn { color: var(--color-warn); }
+.b2b-alert p { font-size: var(--cds-font-size-body); line-height: 1.5; }
+.b2b-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+
+/* Perguntas */
+.b2b-q { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: var(--cds-gap-sm); max-width: 78ch; font-size: var(--cds-font-size-body); line-height: 1.55; }
+.b2b-details summary { cursor: pointer; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.b2b-details ul { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--cds-gap-xs); max-width: 80ch; font-size: var(--cds-font-size-body); line-height: 1.55; color: var(--color-fg-muted); }
+@media (prefers-reduced-motion: no-preference) { .b2b-bar-fill { transition: width var(--cds-dur-slow) var(--cds-ease-out); } }
+</style>
+
+<div class="b2b" data-read lang="pt-BR">
+  <nav class="b2b-tabs" role="tablist" aria-label="Páginas do painel">
+    <button type="button" class="b2b-tab" role="tab" id="tab-geral" data-page="geral" aria-controls="geral" aria-selected="true">B2B nacional</button>
+    <button type="button" class="b2b-tab" role="tab" id="tab-operacao-poa" data-page="operacao-poa" aria-controls="operacao-poa" aria-selected="false" tabindex="-1">Operação POA</button>
+    <button type="button" class="b2b-tab" role="tab" id="tab-floripa" data-page="floripa" aria-controls="floripa" aria-selected="false" tabindex="-1">Operação Florianópolis</button>
+  </nav>
+
+  <section class="b2b-page" id="geral" role="tabpanel" aria-labelledby="tab-geral">
+  <header class="b2b-head" id="topo">
+    <p class="b2b-eyebrow">Açaí Foodtech · B2B nacional · OMIE e Notion</p>
+    <h1 class="b2b-title">B2B Nacional 2026</h1>
+    <p class="b2b-lead">POA e Florianópolis faturaram <b data-draw="valor" data-source="total" data-field="faturamento" data-row="0" data-fmt="brl">—</b> em <b data-draw="valor" data-source="total" data-field="nfs" data-row="0" data-fmt="int">—</b> NFs de venda autorizadas. A comissão a pagar, sobre o valor bruto das NFs, soma <b data-draw="valor" data-source="total" data-field="comissao" data-row="0" data-fmt="brl">—</b>, fora os <b data-draw="valor" data-source="total" data-field="comissao_ja_paga" data-row="0" data-fmt="brl">—</b> já pagos ao Fred sobre o crédito da BRODDO.</p>
+    <p class="b2b-meta">NFs emitidas de 01/01 a 26/11/2026 e autorizadas na SEFAZ (com XML no OMIE). Cada operação é a categoria da NF: 1.01.96 para POA e 1.01.03 para Florianópolis. Só contam CFOPs de venda (6.101 e 6.102). Recebimentos do OMIE, mais os registrados no Notion ou informados por você.</p>
+  </header>
+
+  <section class="b2b-section" id="operacoes" aria-labelledby="operacoes-h">
+    <h2 class="b2b-h2" id="operacoes-h">As duas operações</h2>
+    <div class="b2b-ops">
+      <article class="b2b-card" id="resumo-poa">
+        <div class="b2b-op-label"><h3 class="b2b-h3">POA</h3><span class="b2b-chip">1.01.96</span></div>
+        <div>
+          <div class="b2b-big" data-draw="valor" data-source="resumo" data-field="faturamento" data-where="operacao=POA" data-fmt="brl">—</div>
+          <p class="b2b-note"><span data-draw="valor" data-source="resumo" data-field="pct_total" data-where="operacao=POA" data-fmt="pct">—</span> do faturamento das duas operações</p>
+        </div>
+        <dl class="b2b-kpis">
+          <div class="b2b-kpi"><dt>NFs de venda</dt><dd data-draw="valor" data-source="resumo" data-field="nfs" data-where="operacao=POA" data-fmt="int">—</dd><span class="b2b-sub"><span data-draw="valor" data-source="resumo" data-field="clientes" data-where="operacao=POA" data-fmt="int">—</span> clientes, <span data-draw="valor" data-source="resumo" data-field="lojas" data-where="operacao=POA" data-fmt="int">—</span> lojas</span></div>
+          <div class="b2b-kpi"><dt>Litros</dt><dd data-draw="valor" data-source="resumo" data-field="litros" data-where="operacao=POA" data-fmt="int">—</dd><span class="b2b-sub">de açaí</span></div>
+          <div class="b2b-kpi"><dt>PMR por litro</dt><dd data-draw="valor" data-source="resumo" data-field="pmr_litro" data-where="operacao=POA" data-fmt="brl">—</dd><span class="b2b-sub">preço médio, sem potes</span></div>
+          <div class="b2b-kpi"><dt>Comissão do representante</dt><dd data-draw="valor" data-source="resumo" data-field="comissao" data-where="operacao=POA" data-fmt="brl">—</dd><span class="b2b-sub"><span data-draw="valor" data-source="resumo" data-field="taxa" data-where="operacao=POA" data-fmt="pct0">—</span> · <span data-draw="valor" data-source="resumo" data-field="representante" data-where="operacao=POA" data-fmt="text">—</span></span></div>
+          <div class="b2b-kpi"><dt>Prazo de recebimento</dt><dd data-draw="valor" data-source="resumo" data-field="prazo_pagamento" data-where="operacao=POA" data-fmt="dias">—</dd><span class="b2b-sub">pago; <span data-draw="valor" data-source="resumo" data-field="prazo_vencimento" data-where="operacao=POA" data-fmt="dias">—</span> pelo vencimento</span></div>
+          <div class="b2b-kpi"><dt>Recebido</dt><dd data-draw="valor" data-source="resumo" data-field="recebido" data-where="operacao=POA" data-fmt="brl">—</dd><span class="b2b-sub"><span data-draw="valor" data-source="resumo" data-field="recebido_pct" data-where="operacao=POA" data-fmt="pct">—</span> do faturamento</span></div>
+        </dl>
+      </article>
+      <article class="b2b-card" id="resumo-florianopolis">
+        <div class="b2b-op-label"><h3 class="b2b-h3">Florianópolis</h3><span class="b2b-chip">1.01.03</span></div>
+        <div>
+          <div class="b2b-big" data-draw="valor" data-source="resumo" data-field="faturamento" data-where="operacao=Florianópolis" data-fmt="brl">—</div>
+          <p class="b2b-note"><span data-draw="valor" data-source="resumo" data-field="pct_total" data-where="operacao=Florianópolis" data-fmt="pct">—</span> do faturamento das duas operações</p>
+        </div>
+        <dl class="b2b-kpis">
+          <div class="b2b-kpi"><dt>NFs de venda</dt><dd data-draw="valor" data-source="resumo" data-field="nfs" data-where="operacao=Florianópolis" data-fmt="int">—</dd><span class="b2b-sub"><span data-draw="valor" data-source="resumo" data-field="clientes" data-where="operacao=Florianópolis" data-fmt="int">—</span> clientes, <span data-draw="valor" data-source="resumo" data-field="lojas" data-where="operacao=Florianópolis" data-fmt="int">—</span> lojas</span></div>
+          <div class="b2b-kpi"><dt>Litros</dt><dd data-draw="valor" data-source="resumo" data-field="litros" data-where="operacao=Florianópolis" data-fmt="int">—</dd><span class="b2b-sub">de açaí</span></div>
+          <div class="b2b-kpi"><dt>PMR por litro</dt><dd data-draw="valor" data-source="resumo" data-field="pmr_litro" data-where="operacao=Florianópolis" data-fmt="brl">—</dd><span class="b2b-sub">preço médio</span></div>
+          <div class="b2b-kpi"><dt>Comissão a pagar</dt><dd data-draw="valor" data-source="resumo" data-field="comissao" data-where="operacao=Florianópolis" data-fmt="brl">—</dd><span class="b2b-sub"><span data-draw="valor" data-source="resumo" data-field="taxa" data-where="operacao=Florianópolis" data-fmt="pct0">—</span> · <span data-draw="valor" data-source="resumo" data-field="representante" data-where="operacao=Florianópolis" data-fmt="text">—</span></span></div>
+          <div class="b2b-kpi"><dt>Prazo de recebimento</dt><dd data-draw="valor" data-source="resumo" data-field="prazo_pagamento" data-where="operacao=Florianópolis" data-fmt="dias">—</dd><span class="b2b-sub">pago, só títulos do OMIE; <span data-draw="valor" data-source="resumo" data-field="prazo_vencimento" data-where="operacao=Florianópolis" data-fmt="dias">—</span> pelo vencimento</span></div>
+          <div class="b2b-kpi"><dt>Recebido</dt><dd data-draw="valor" data-source="resumo" data-field="recebido" data-where="operacao=Florianópolis" data-fmt="brl">—</dd><span class="b2b-sub"><span data-draw="valor" data-source="resumo" data-field="recebido_fora" data-where="operacao=Florianópolis" data-fmt="brl">—</span> fora do OMIE</span></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section class="b2b-section" id="conferencia" aria-labelledby="conferencia-h">
+    <div class="b2b-section-head"><h2 class="b2b-h2" id="conferencia-h">Conferência entre OMIE, NF e Notion</h2></div>
+    <ul class="b2b-checks">
+      <li class="b2b-check" id="conf-nao-autorizadas">
+        <div class="b2b-check-body">
+          <div class="b2b-check-title"><span class="b2b-pill is-bad">Sem NF válida</span><h3 class="b2b-h3">NFs inutilizadas ou sem autorização na SEFAZ</h3></div>
+          <p>Ficaram fora do faturamento. As da Vilhalba foram rejeitadas pela SEFAZ (698: alíquota interestadual do ICMS incompatível) e depois inutilizadas: de 19/08 nenhuma foi autorizada, e de 11/09 só a 0259. A 0198, da Aspira, foi rejeitada porque a inscrição estadual do cliente não estava ativa no RS (306) e não foi inutilizada: o número 198 segue em aberto no OMIE. Não há recebimento dela no extrato do OMIE, então foi só pedido, sem venda.</p>
+          <p class="b2b-nfs" data-draw="valor" data-source="conferencia" data-field="lista" data-where="codigo=nao_autorizadas" data-fmt="text">—</p>
+        </div>
+        <div class="b2b-check-val"><b data-draw="valor" data-source="conferencia" data-field="valor" data-where="codigo=nao_autorizadas" data-fmt="brl">—</b><span><span data-draw="valor" data-source="conferencia" data-field="nfs" data-where="codigo=nao_autorizadas" data-fmt="int">—</span> NFs</span></div>
+      </li>
+      <li class="b2b-check" id="conf-repartida">
+        <div class="b2b-check-body">
+          <div class="b2b-check-title"><span class="b2b-pill is-info">Regra</span><h3 class="b2b-h3">Comissão repartida entre POA e Florianópolis</h3></div>
+          <p>Na Eat Kitchen Jurerê, o Mateus recebe 5% e o Fred 15% (5% de comissão e 10% de entrega), sobre todas as NFs do cliente, inclusive a que está na categoria de POA. A regra veio de você e ainda não está registrada no OMIE nem no Notion.</p>
+          <p class="b2b-nfs" data-draw="valor" data-source="conferencia" data-field="lista" data-where="codigo=comissao_repartida" data-fmt="text">—</p>
+        </div>
+        <div class="b2b-check-val"><b data-draw="valor" data-source="conferencia" data-field="valor" data-where="codigo=comissao_repartida" data-fmt="brl">—</b><span><span data-draw="valor" data-source="conferencia" data-field="nfs" data-where="codigo=comissao_repartida" data-fmt="int">—</span> NFs</span></div>
+      </li>
+      <li class="b2b-check" id="conf-fora-omie">
+        <div class="b2b-check-body">
+          <div class="b2b-check-title"><span class="b2b-pill is-info">Registro</span><h3 class="b2b-h3">Recebimento fora do OMIE</h3></div>
+          <p>As da BRODDO foram quitadas pelo crédito antecipado, recebido por PIX em 10/09 e registrado no Notion. A da Jump está como recebida no Notion. O financeiro do OMIE não tem esses recebimentos.</p>
+          <p class="b2b-nfs" data-draw="valor" data-source="conferencia" data-field="lista" data-where="codigo=recebido_fora" data-fmt="text">—</p>
+        </div>
+        <div class="b2b-check-val"><b data-draw="valor" data-source="conferencia" data-field="valor" data-where="codigo=recebido_fora" data-fmt="brl">—</b><span><span data-draw="valor" data-source="conferencia" data-field="nfs" data-where="codigo=recebido_fora" data-fmt="int">—</span> NFs</span></div>
+      </li>
+      <li class="b2b-check" id="conf-bonificacao">
+        <div class="b2b-check-body">
+          <div class="b2b-check-title"><span class="b2b-pill is-info">Fora do faturamento</span><h3 class="b2b-h3">Bonificação em categoria de receita</h3></div>
+          <p>É a carga inicial do freezer da BRODDO (cláusula 5.7 do contrato, no Notion). Não abate o crédito e não conta no faturamento.</p>
+          <p class="b2b-nfs" data-draw="valor" data-source="conferencia" data-field="lista" data-where="codigo=bonificacao" data-fmt="text">—</p>
+        </div>
+        <div class="b2b-check-val"><b data-draw="valor" data-source="conferencia" data-field="valor" data-where="codigo=bonificacao" data-fmt="brl">—</b><span><span data-draw="valor" data-source="conferencia" data-field="nfs" data-where="codigo=bonificacao" data-fmt="int">—</span> NF</span></div>
+      </li>
+      <li class="b2b-check" id="conf-representante">
+        <div class="b2b-check-body">
+          <div class="b2b-check-title"><span class="b2b-pill is-info">Cadastro</span><h3 class="b2b-h3">Vendas de Florianópolis sem representante no OMIE</h3></div>
+          <p>Estão como "Enviado via API". No Notion, o representante de Florianópolis é <span data-draw="valor" data-source="taxas" data-field="representante" data-where="operacao=Florianópolis" data-fmt="text">—</span>, e o Fred não está no cadastro de vendedores do OMIE.</p>
+          <p class="b2b-nfs" data-draw="valor" data-source="conferencia" data-field="lista" data-where="codigo=sem_representante" data-fmt="text">—</p>
+        </div>
+        <div class="b2b-check-val"><b data-draw="valor" data-source="conferencia" data-field="valor" data-where="codigo=sem_representante" data-fmt="brl">—</b><span><span data-draw="valor" data-source="conferencia" data-field="nfs" data-where="codigo=sem_representante" data-fmt="int">—</span> NFs</span></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="b2b-section" id="poa" aria-labelledby="poa-h">
+    <div class="b2b-section-head"><h2 class="b2b-h2" id="poa-h">POA</h2><span class="b2b-chip">categoria 1.01.96</span></div>
+    <div class="b2b-split">
+      <div class="b2b-card" id="poa-clientes">
+        <div class="b2b-card-head"><h3 class="b2b-h3">Faturamento por cliente</h3>
+          <select class="dash-select" id="agrupar-poa" data-op="POA" aria-label="Agrupar as lojas de cada rede em POA">
+            <option value="rede">Lojas da mesma rede juntas</option>
+            <option value="loja">Cada loja separada</option>
+          </select>
+        </div>
+        <div class="b2b-legend"><span><i class="b2b-sw b2b-sw-c0"></i>faturamento e % da operação</span></div>
+        <div class="b2b-bars" data-draw="clientes" data-op="POA" data-source="redes clientes"></div>
+      </div>
+      <div class="b2b-col">
+        <div class="b2b-card" id="poa-mix">
+          <div class="b2b-card-head"><h3 class="b2b-h3">Mix de produtos</h3><div class="b2b-legend"><span><i class="b2b-sw b2b-sw-c0"></i>% do faturamento</span><span><i class="b2b-sw b2b-sw-c1"></i>% dos litros</span></div></div>
+          <div class="b2b-mix" data-draw="mix" data-op="POA" data-source="mix"></div>
+          <div class="b2b-scroll">
+            <table class="b2b-table" data-source="mix" data-row-key="operacao,sku">
+              <thead><tr><th class="l" data-field="produto">Produto</th><th data-field="qtd">Qtd</th><th data-field="valor">Faturamento</th><th data-field="pmr_un">PMR/un</th><th data-field="pmr_litro">PMR/litro</th><th data-field="margem_pmr">Margem no PMR</th></tr></thead>
+              <tbody data-draw="mix-linhas" data-op="POA"></tbody>
+            </table>
+          </div>
+          <p class="b2b-note">Margem no PMR pelo motor da planilha: custo de indústria, LOG por kg, comissão, impostos e LOG interna. O piso da planilha é <b class="b2b-n" data-draw="piso">—</b>; abaixo dele, a margem aparece em vermelho.</p>
+        </div>
+        <div class="b2b-card" id="poa-comissao">
+          <h3 class="b2b-h3">Comissão de <span data-draw="valor" data-source="resumo" data-field="representante" data-where="operacao=POA" data-fmt="text">—</span></h3>
+          <dl class="b2b-kpis">
+            <div class="b2b-kpi"><dt>Sobre o faturado</dt><dd data-draw="valor" data-source="resumo" data-field="comissao" data-where="operacao=POA" data-fmt="brl">—</dd></div>
+            <div class="b2b-kpi"><dt>Sobre o que já foi recebido</dt><dd data-draw="valor" data-source="resumo" data-field="comissao_recebido" data-where="operacao=POA" data-fmt="brl">—</dd></div>
+            <div class="b2b-kpi"><dt>Parte dos potes</dt><dd data-draw="valor" data-source="resumo" data-field="comissao_embalagem" data-where="operacao=POA" data-fmt="brl">—</dd></div>
+          </dl>
+          <p class="b2b-note">Taxa de <b class="b2b-n" data-draw="valor" data-source="taxas" data-field="taxa_pct" data-where="operacao=POA" data-fmt="pct0">—</b>: cadastro de vendedores do OMIE e aba Porto Alegre da planilha. Base no Notion: <span data-draw="valor" data-source="taxas" data-field="base_comissao" data-where="operacao=POA" data-fmt="text">—</span>. Na Eat Kitchen Jurerê, que faturou <b class="b2b-n" data-draw="valor" data-source="resumo" data-field="repartida_valor" data-where="operacao=POA" data-fmt="brl">—</b>, a regra é 5% para o Mateus: <b class="b2b-n" data-draw="valor" data-source="resumo" data-field="comissao_repartida_rep" data-where="operacao=POA" data-fmt="brl">—</b>. A comissão de cada venda está no detalhe NF a NF.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="b2b-section" id="florianopolis" aria-labelledby="florianopolis-h">
+    <div class="b2b-section-head"><h2 class="b2b-h2" id="florianopolis-h">Florianópolis</h2><span class="b2b-chip">categoria 1.01.03</span></div>
+    <div class="b2b-split">
+      <div class="b2b-card" id="florianopolis-clientes">
+        <div class="b2b-card-head"><h3 class="b2b-h3">Faturamento por cliente</h3>
+          <select class="dash-select" id="agrupar-florianopolis" data-op="Florianópolis" aria-label="Agrupar as lojas de cada rede em Florianópolis">
+            <option value="rede">Lojas da mesma rede juntas</option>
+            <option value="loja">Cada loja separada</option>
+          </select>
+        </div>
+        <div class="b2b-legend"><span><i class="b2b-sw b2b-sw-c0"></i>faturamento e % da operação</span></div>
+        <div class="b2b-bars" data-draw="clientes" data-op="Florianópolis" data-source="redes clientes"></div>
+      </div>
+      <div class="b2b-col">
+        <div class="b2b-card" id="florianopolis-mix">
+          <div class="b2b-card-head"><h3 class="b2b-h3">Mix de produtos</h3><div class="b2b-legend"><span><i class="b2b-sw b2b-sw-c0"></i>% do faturamento</span><span><i class="b2b-sw b2b-sw-c1"></i>% dos litros</span></div></div>
+          <div class="b2b-mix" data-draw="mix" data-op="Florianópolis" data-source="mix"></div>
+          <div class="b2b-scroll">
+            <table class="b2b-table" data-source="mix" data-row-key="operacao,sku">
+              <thead><tr><th class="l" data-field="produto">Produto</th><th data-field="qtd">Qtd</th><th data-field="valor">Faturamento</th><th data-field="pmr_un">PMR/un</th><th data-field="pmr_litro">PMR/litro</th><th data-field="margem_pmr">Margem no PMR</th></tr></thead>
+              <tbody data-draw="mix-linhas" data-op="Florianópolis"></tbody>
+            </table>
+          </div>
+          <p class="b2b-note">Mesmo motor da planilha, com LOG de Florianópolis e sem LOG interna.</p>
+        </div>
+        <div class="b2b-card" id="florianopolis-comissao">
+          <h3 class="b2b-h3">Comissão de <span data-draw="valor" data-source="resumo" data-field="representante" data-where="operacao=Florianópolis" data-fmt="text">—</span></h3>
+          <dl class="b2b-kpis">
+            <div class="b2b-kpi"><dt>Já paga sobre o crédito</dt><dd data-draw="valor" data-source="notion_fin" data-field="valor" data-where="tipo=Comissão&amp;pedido=Broddo — pedido inicial" data-fmt="brl">—</dd><span class="b2b-sub">BRODDO, 16/09</span></div>
+            <div class="b2b-kpi"><dt>A pagar sobre o faturado</dt><dd data-draw="valor" data-source="resumo" data-field="comissao" data-where="operacao=Florianópolis" data-fmt="brl">—</dd><span class="b2b-sub">inclui <span data-draw="valor" data-source="resumo" data-field="comissao_entrega" data-where="operacao=Florianópolis" data-fmt="brl">—</span> de entrega</span></div>
+            <div class="b2b-kpi"><dt>Sobre o que já foi recebido</dt><dd data-draw="valor" data-source="resumo" data-field="comissao_recebido" data-where="operacao=Florianópolis" data-fmt="brl">—</dd></div>
+          </dl>
+          <p class="b2b-note">Quem gera comissão para o Fred, cliente por cliente:</p>
+          <div class="b2b-scroll">
+            <table class="b2b-table" data-source="comissao_floripa" data-row-key="cliente">
+              <thead><tr><th class="l" data-field="cliente">Cliente</th><th class="l" data-field="vendas">Vendas</th><th data-field="base">Base</th><th class="l" data-field="regra">Regra</th><th data-field="comissao">Comissão</th><th data-field="entrega">Entrega</th><th data-field="total">Total</th><th class="l" data-field="situacao">Situação</th></tr></thead>
+              <tbody data-draw="comissao-floripa-linhas"></tbody>
+            </table>
+          </div>
+          <p class="b2b-note">Base da comissão no cadastro do Notion: <span data-draw="valor" data-source="taxas" data-field="base_comissao" data-where="operacao=Florianópolis" data-fmt="text">—</span>. A taxa de <b class="b2b-n" data-draw="valor" data-source="taxas" data-field="taxa_pct" data-where="operacao=Florianópolis" data-fmt="pct0">—</b> vem da aba Florianópolis da planilha e da nota da comissão no Notion. Na Eat Kitchen Jurerê vale a regra que você passou, <b class="b2b-n" data-draw="valor" data-source="taxas" data-field="taxa_pct" data-where="categoria=EAT KITCHEN - Jurerê, SC&amp;rep_operacao=Florianópolis&amp;componente=comissão" data-fmt="pct0">—</b> de comissão e <b class="b2b-n" data-draw="valor" data-source="taxas" data-field="taxa_pct" data-where="categoria=EAT KITCHEN - Jurerê, SC&amp;rep_operacao=Florianópolis&amp;componente=entrega" data-fmt="pct0">—</b> de entrega, sobre todas as NFs do cliente, inclusive a que está na categoria de POA.</p>
+          <p class="b2b-note">Crédito da BRODDO: <b class="b2b-n" data-draw="valor" data-source="notion_fin" data-field="valor" data-where="tipo=Recebimento&amp;pedido=Broddo — pedido inicial" data-fmt="brl">—</b> recebidos em 10/09, <b class="b2b-n" data-draw="valor" data-source="notion_fin" data-field="valor" data-where="tipo=Crédito consumido&amp;pedido=Broddo — pedido inicial" data-fmt="brl">—</b> já consumidos (inclui as cuias, ainda sem NF) e <b class="b2b-n" data-draw="valor" data-source="notion_fin" data-field="valor" data-where="tipo=Saldo do crédito&amp;pedido=Broddo — pedido inicial" data-fmt="brl">—</b> de saldo. A comissão paga cobre o crédito inteiro, então o que a BRODDO comprar dentro desse saldo não gera comissão nova.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="b2b-section" id="atencao" aria-labelledby="atencao-h">
+    <h2 class="b2b-h2" id="atencao-h">Pontos de atenção</h2>
+    <div class="b2b-alerts">
+      <div class="b2b-card b2b-alert" id="atencao-concentracao">
+        <h3 class="b2b-h3">POA depende de poucos clientes</h3>
+        <div class="b2b-alert-fig is-warn" data-draw="valor" data-source="resumo" data-field="top4_pct" data-where="operacao=POA" data-fmt="pct">—</div>
+        <p>do faturamento de POA vem dos 4 maiores clientes, com as lojas de cada rede somadas.</p>
+      </div>
+      <div class="b2b-card b2b-alert" id="atencao-margem">
+        <h3 class="b2b-h3">5L de POA abaixo do piso</h3>
+        <div class="b2b-alert-fig is-bad" data-draw="valor" data-source="mix" data-field="margem_pmr" data-where="operacao=POA&amp;sku=MX01" data-fmt="pct">—</div>
+        <p>de margem no preço médio de <b class="b2b-n" data-draw="valor" data-source="mix" data-field="pmr_un" data-where="operacao=POA&amp;sku=MX01" data-fmt="brl">—</b> a caixa, pelo motor da planilha. É o produto de <b class="b2b-n" data-draw="valor" data-source="mix" data-field="pct_valor" data-where="operacao=POA&amp;sku=MX01" data-fmt="pct">—</b> do faturamento de POA.</p>
+      </div>
+      <div class="b2b-card b2b-alert" id="atencao-abaixo-custo">
+        <h3 class="b2b-h3">Vendas que não cobrem o custo</h3>
+        <div class="b2b-alert-fig is-bad" data-draw="valor" data-source="abaixo_total" data-field="contribuicao" data-row="0" data-fmt="brl">—</div>
+        <p>de contribuição em <b class="b2b-n" data-draw="valor" data-source="abaixo_total" data-field="qtd" data-row="0" data-fmt="int">—</b> unidades vendidas com margem negativa no motor da planilha:</p>
+        <ul class="b2b-list" data-draw="abaixo" data-source="abaixo_custo"></ul>
+      </div>
+      <div class="b2b-card b2b-alert" id="atencao-icms">
+        <h3 class="b2b-h3">ICMS zerado em venda interestadual</h3>
+        <div class="b2b-alert-fig is-warn"><span data-draw="valor" data-source="resumo" data-field="nfs_icms_zero" data-where="operacao=POA" data-fmt="int">—</span> de <span data-draw="valor" data-source="resumo" data-field="nfs" data-where="operacao=POA" data-fmt="int">—</span></div>
+        <p>NFs de venda de POA saíram sem ICMS em 6.102, e as regras fiscais do sistema preveem 12%. O motor da planilha conta esses 12%, então a margem real hoje é maior, mas o imposto não destacado é passivo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="b2b-section" id="perguntas" aria-labelledby="perguntas-h">
+    <h2 class="b2b-h2" id="perguntas-h">O que falta decidir para fechar a comissão</h2>
+    <ol class="b2b-q">
+      <li>O pedido da Vilhalba de 19/08 foi entregue? Nenhuma NF dele foi autorizada.</li>
+      <li>O número 198, da NF rejeitada da Aspira, vai ser inutilizado no OMIE, como foi feito com as da Vilhalba?</li>
+    </ol>
+  </section>
+
+  <section class="b2b-section" id="detalhe" aria-labelledby="detalhe-h">
+    <div class="b2b-section-head"><h2 class="b2b-h2" id="detalhe-h">Detalhe NF a NF</h2></div>
+    <div class="b2b-filter">
+      <label for="nf-filtro">Mostrar</label>
+      <select class="dash-select" id="nf-filtro" aria-label="Filtrar NFs">
+        <option value="">Todas as NFs</option>
+        <option value="POA">Só POA</option>
+        <option value="Florianópolis">Só Florianópolis</option>
+        <option value="alerta">Só as com alerta</option>
+      </select>
+      <label for="nf-rede">Cliente</label>
+      <select class="dash-select" id="nf-rede" data-draw="filtro-rede" data-source="nfs" aria-label="Filtrar NFs por cliente"></select>
+    </div>
+    <div class="b2b-card">
+      <div class="b2b-scroll">
+        <table class="b2b-table" data-source="detalhe" data-row-key="nf">
+          <thead><tr><th class="l" data-field="nf">NF</th><th class="l" data-field="emissao">Emissão</th><th class="l" data-field="operacao">Operação</th><th class="l" data-field="rede">Cliente</th><th class="l" data-field="cliente">Loja</th><th class="l" data-field="cfop">CFOP</th><th class="l" data-field="situacao">Situação</th><th data-field="valor_nf">Valor da NF</th><th data-field="comissao">Comissão</th><th data-field="recebido">Recebido</th><th class="l" data-field="alerta">Alerta</th></tr></thead>
+          <tbody data-draw="detalhe-linhas"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <details class="b2b-details" id="criterios">
+    <summary>Como cada número foi calculado</summary>
+    <ul>
+      <li>Faturamento: soma do valor das NFs de venda (CFOP 6.101 e 6.102) autorizadas na SEFAZ, na categoria da operação. Ficam fora a bonificação (6.910), as canceladas, as inutilizadas e as sem autorização. As NFs 0163 e 0252 ficaram fora, como você pediu (17/11).</li>
+      <li>NF autorizada: o OMIE tem o XML com o protocolo da SEFAZ (procNFe). Todas as NFs de saída do período são conferidas assim.</li>
+      <li>PMR: preço médio realizado. Por unidade, é o faturamento do produto dividido pela quantidade. Por litro, é o faturamento do açaí dividido pelos litros (5L, 2L, 500ml e 240ml), sem os potes.</li>
+      <li>Comissão: taxa vezes o valor bruto da NF, que é a base registrada no Notion para os dois representantes. Cada NF paga a taxa da sua operação, menos as da Eat Kitchen Jurerê, que seguem a regra do cliente (Mateus 5%, Fred 5% de comissão e 10% de entrega). As NFs da BRODDO ficam fora porque a comissão do crédito já foi paga.</li>
+      <li>Recebido: pagamentos do OMIE, mais o crédito da BRODDO e o pedido da Jump registrados no Notion.</li>
+      <li>Prazo de recebimento: média, ponderada pelo valor, dos dias entre a emissão da NF e o vencimento (ou o pagamento) de cada parcela. Só entram os títulos do OMIE.</li>
+      <li>Margem no PMR: 1 menos comissão, impostos e LOG interna, menos (custo de indústria + LOG por kg vezes o peso) dividido pelo preço. Valores das abas COGS, Imposto, Porto Alegre e Florianópolis da planilha.</li>
+      <li>Cliente: as lojas da mesma rede são somadas (Eat Kitchen, Ginkgo, Pop Poke, Banca Holandês e Nolie), pelo nome no OMIE. A Ginkgo Auxiliadora está cadastrada no nome do MEI e entra pela regra do código do cliente.</li>
+      <li>O OMIE tem uma segunda categoria de Florianópolis, a 1.01.95 "Operação FLP", sem NF em 2026.</li>
+    </ul>
+  </details>
+  </section>
+
+  <section class="b2b-page" id="operacao-poa" role="tabpanel" aria-labelledby="tab-operacao-poa" hidden>
+    <header class="b2b-head">
+      <p class="b2b-eyebrow">Açaí Foodtech · Operação POA · até 26/11/2026</p>
+      <h1 class="b2b-title">Operação POA</h1>
+      <p class="b2b-lead">De <span data-draw="valor" data-source="poa_resumo" data-field="periodo" data-where="chave=tudo" data-fmt="text">—</span>, POA faturou <b data-draw="valor" data-source="poa_resumo" data-field="fat_total" data-where="chave=tudo" data-fmt="brl">—</b>: <b data-draw="valor" data-source="poa_resumo" data-field="fat_b2b" data-where="chave=tudo" data-fmt="brl">—</b> em NFs B2B e <b data-draw="valor" data-source="poa_resumo" data-field="fat_b2c" data-where="chave=tudo" data-fmt="brl">—</b> em B2C (Shopify, Pix e eventos, sem frete). No acerto, a Maçaix deve ao Trigo <b data-draw="valor" data-source="trigo_acerto" data-field="saldo" data-row="0" data-fmt="brl">—</b>.</p>
+      <p class="b2b-meta">Fontes: NFs e títulos do OMIE (posição de 26/11) · pedidos do Shopify (lidos em 27/11) · extrato do Mercado Pago · Notion.</p>
+    </header>
+
+    <section class="b2b-section" id="poa-resumo" aria-labelledby="poa-resumo-h">
+      <div class="b2b-section-head flp-head"><h2 class="b2b-h2" id="poa-resumo-h">Resumo da operação</h2>
+        <label class="flp-per">Período <select class="dash-select" data-draw="flp-periodo" data-source="poa_resumo" data-per="poa" aria-label="Período do resumo"></select></label></div>
+
+      <div class="flp-top">
+        <div class="b2b-card flp-fat">
+          <p class="flp-hero-label">Faturamento · <span data-draw="valor" data-source="poa_resumo" data-per="poa" data-where="chave=tudo" data-field="rotulo" data-fmt="text">—</span></p>
+          <div class="flp-fat-body">
+            <div>
+              <p class="flp-hero-num"><span data-draw="valor" data-source="poa_resumo" data-per="poa" data-where="chave=tudo" data-field="fat_total" data-fmt="brl0">—</span></p>
+              <p class="flp-var" data-draw="flp-var" data-source="poa_resumo" data-per="poa"></p>
+            </div>
+            <div class="flp-donut-wrap" data-draw="flp-donut" data-source="poa_resumo" data-per="poa" data-b2c="B2C"></div>
+          </div>
+        </div>
+        <a class="b2b-card flp-hero-card flp-hero-acerto" href="#poa-acerto">
+          <p class="flp-hero-label">Acerto com o Trigo</p>
+          <p class="flp-hero-num" data-draw="valor" data-source="trigo_acerto" data-field="saldo" data-row="0" data-fmt="brl">—</p>
+          <p class="flp-hero-sub">a Maçaix deve ao Trigo · até 26/11, não muda com o período</p>
+          <dl class="flp-ac-lines">
+            <div><dt>Comissões</dt><dd data-draw="valor" data-source="trigo_acerto" data-field="total" data-row="0" data-fmt="brl">—</dd></div>
+            <div><dt>Já pago</dt><dd data-draw="valor" data-source="trigo_acerto" data-field="pago" data-row="0" data-fmt="brl">—</dd></div>
+          </dl>
+          <span class="flp-ac-link">Ver o acerto ↓</span>
+        </a>
+      </div>
+
+      <dl class="b2b-card flp-strip">
+        <div><dt>Pedidos</dt><dd><span data-draw="valor" data-source="poa_resumo" data-per="poa" data-where="chave=tudo" data-field="pedidos" data-fmt="int">—</span></dd><span>ticket médio <span data-draw="valor" data-source="poa_resumo" data-per="poa" data-where="chave=tudo" data-field="ticket" data-fmt="brl0">—</span></span></div>
+        <div><dt>Litros</dt><dd><span data-draw="valor" data-source="poa_resumo" data-per="poa" data-where="chave=tudo" data-field="litros" data-fmt="num1">—</span></dd><span>açaí vendido no período</span></div>
+        <div><dt>Clientes</dt><dd><span data-draw="valor" data-source="poa_resumo" data-per="poa" data-where="chave=tudo" data-field="clientes" data-fmt="int">—</span></dd><span><span data-draw="valor" data-source="poa_resumo" data-per="poa" data-where="chave=tudo" data-field="clientes_sub" data-fmt="text">—</span></span></div>
+        <div><dt>Preço médio por litro</dt><dd><span data-draw="valor" data-source="poa_resumo" data-per="poa" data-where="chave=tudo" data-field="pmr_litro" data-fmt="brl">—</span></dd><span>B2B <span data-draw="valor" data-source="poa_resumo" data-per="poa" data-where="chave=tudo" data-field="pmr_litro_b2b" data-fmt="brl">—</span> · B2C <span data-draw="valor" data-source="poa_resumo" data-per="poa" data-where="chave=tudo" data-field="pmr_litro_b2c" data-fmt="brl">—</span></span></div>
+      </dl>
+
+      <div class="b2b-card">
+        <div class="b2b-card-head"><h3 class="b2b-h3">Preço médio de revenda e mix por SKU</h3><span class="b2b-note"><span data-draw="valor" data-source="poa_resumo" data-per="poa" data-where="chave=tudo" data-field="rotulo" data-fmt="text">—</span></span></div>
+        <div class="b2b-scroll"><table class="b2b-table" data-source="poa_sku" data-row-key="chave,sku">
+          <thead><tr><th class="l" data-field="tam">SKU</th><th class="l" data-field="pct_fat">Mix do faturamento</th><th data-field="faturamento">Faturamento</th><th data-field="litros">Litros</th><th data-field="pedidos">Pedidos</th><th data-field="preco_b2b">Preço médio B2B</th><th data-field="preco_b2c">Preço médio B2C</th><th data-field="pmr_litro">R$/litro</th></tr></thead>
+          <tbody data-draw="flp-sku-tabela" data-src="poa_sku" data-per="poa"></tbody>
+        </table></div>
+        <p class="b2b-note">Preço médio por unidade vendida. R$/litro pelo valor de cada item; potes vazios em cinza, fora do preço por litro.</p>
+      </div>
+
+      <div class="b2b-split">
+        <div class="b2b-card">
+          <div class="b2b-card-head"><h3 class="b2b-h3">Faturamento mensal</h3><div class="b2b-legend"><span><i class="b2b-sw b2b-sw-c0"></i>B2B</span><span><i class="b2b-sw b2b-sw-c1"></i>B2C</span></div></div>
+          <div class="flp-cols" data-draw="flp-mes-chart" data-source="poa_mes" data-b2c="B2C" data-per="poa"></div>
+          <p class="b2b-note">Clique num mês para ver o resumo só dele; clique de novo para voltar ao período todo.</p>
+          <details class="flp-tabela"><summary>Ver em tabela</summary>
+            <div class="b2b-scroll"><table class="b2b-table b2b-calc" data-source="poa_mes" data-row-key="mes">
+              <thead><tr><th class="l" data-field="mes">Mês</th><th data-field="pedidos">Pedidos</th><th data-field="b2b">B2B</th><th data-field="b2c">B2C</th><th data-field="total">Total</th></tr></thead>
+              <tbody data-draw="flp-mes-linhas" data-src="poa_mes"></tbody>
+            </table></div>
+          </details>
+        </div>
+        <div class="b2b-card">
+          <div class="b2b-card-head"><h3 class="b2b-h3">Faturamento por cliente</h3><div class="b2b-legend"><span><i class="b2b-sw b2b-sw-c0"></i>B2B</span><span><i class="b2b-sw b2b-sw-c1"></i>B2C</span></div></div>
+          <div class="b2b-bars" data-draw="flp-clientes" data-source="poa_clientes" data-per="poa"></div>
+          <p class="b2b-note">Passe o mouse no B2C e em "Outros" para ver os clientes de dentro.</p>
+        </div>
+      </div>
+
+      <div class="b2b-split">
+        <div class="b2b-card">
+          <h3 class="b2b-h3">Últimas vendas B2B</h3>
+          <div class="b2b-scroll"><table class="b2b-table" data-source="poa_vendas" data-row-key="pedido">
+            <thead><tr><th class="l" data-field="data">Data</th><th class="l" data-field="cliente">Cliente</th><th class="l" data-field="produtos">Produtos</th><th data-field="valor">Valor</th></tr></thead>
+            <tbody data-draw="flp-ultimas" data-canal="B2B" data-src="poa_vendas" data-per="poa"></tbody>
+          </table></div>
+        </div>
+        <div class="b2b-card">
+          <h3 class="b2b-h3">Últimas vendas B2C</h3>
+          <div class="b2b-scroll"><table class="b2b-table" data-source="poa_vendas" data-row-key="pedido">
+            <thead><tr><th class="l" data-field="data">Data</th><th class="l" data-field="cliente">Cliente</th><th class="l" data-field="produtos">Produtos</th><th data-field="valor">Valor</th></tr></thead>
+            <tbody data-draw="flp-ultimas" data-canal="B2C" data-src="poa_vendas" data-per="poa"></tbody>
+          </table></div>
+        </div>
+      </div>
+      <p class="b2b-note">B2B: NFs de venda autorizadas da categoria de POA (inutilizadas e a rejeitada ficam fora); lojas da mesma rede somadas. B2C: pedidos pagos do Shopify entregues no RS ou retirados (produtos com desconto, sem frete; os de MG são da praça de BH) e vendas de POA recebidas no Mercado Pago fora do Shopify (Pix direto e dias de evento). Desde jul/2025: a comissão do Trigo está em aberto desde então (Tiago, 27/11). Mês = data da NF ou do pedido. Ativo = comprou nos últimos 60 dias; novo = primeira compra no mês.</p>
+    </section>
+
+    <div class="flp-divisor"><h2 class="b2b-h2">Acerto com o Trigo</h2><span class="b2b-chip">comissões desde jul/2025, saldo até 26/11/2026</span></div>
+
+    <section class="b2b-section" id="poa-b2b-cli" aria-labelledby="poa-b2b-cli-h">
+      <div class="b2b-section-head"><h3 class="b2b-h2 flp-sub-h" id="poa-b2b-cli-h">1. Vendas B2B por cliente</h3><span class="b2b-chip">NFs emitidas</span></div>
+      <div class="b2b-card">
+        <div class="b2b-scroll">
+          <table class="b2b-table b2b-calc" data-source="trigo_b2b" data-row-key="cliente">
+            <thead><tr><th class="l" data-field="cliente">Cliente</th><th data-field="nfs">NFs</th><th data-field="faturado">Faturado</th><th data-field="recebido">Recebido</th><th data-field="aberto">Em aberto</th><th class="l" data-field="regra">Regra</th><th data-field="comissao">Comissão</th></tr></thead>
+            <tbody data-draw="trigo-b2b-linhas"></tbody>
+          </table>
+        </div>
+        <p class="b2b-note">Comissão de 10% sobre o faturado de cada NF de POA. Eat Kitchen Jurerê: 5% para o Trigo nas NFs 0236 (POA), 0272 e 0285 (categoria de Florianópolis); os outros 15% são do Fred. Comissão sobre o faturado, mesmo com parcela a vencer (Tiago, 26/11).</p>
+      </div>
+    </section>
+
+    <section class="b2b-section" id="poa-shop-com" aria-labelledby="poa-shop-com-h">
+      <div class="b2b-section-head"><h3 class="b2b-h2 flp-sub-h" id="poa-shop-com-h">2. Vendas B2C</h3><span class="b2b-chip">Shopify de POA, Pix direto e eventos</span></div>
+      <div class="b2b-card">
+        <div class="b2b-scroll">
+          <table class="b2b-table b2b-calc" data-source="trigo_b2c" data-row-key="pedido">
+            <thead><tr><th class="l" data-field="canal">Canal</th><th class="l" data-field="pedido">Pedido</th><th class="l" data-field="data">Data</th><th class="l" data-field="cliente">Cliente</th><th class="l" data-field="cidade">Entrega</th><th data-field="produtos">Produtos</th><th data-field="frete">Frete</th><th data-field="comissao">Comissão 10%</th></tr></thead>
+            <tbody data-draw="trigo-b2c-linhas"></tbody>
+          </table>
+        </div>
+        <p class="b2b-note">Comissão de 10% sobre o valor dos produtos, já com desconto e sem frete. Shopify de POA = pedidos pagos entregues no RS ou sem endereço (retirada); fora de POA: <span data-draw="valor" data-source="shopify_pracas" data-where="praca=BH" data-field="pedidos" data-fmt="int">—</span> pedidos entregues em MG (<span data-draw="valor" data-source="shopify_pracas" data-where="praca=BH" data-field="produtos" data-fmt="brl">—</span>), da praça de BH, e <span data-draw="valor" data-source="shopify_pracas" data-where="praca=Florianópolis" data-field="pedidos" data-fmt="int">—</span> entregues em SC (<span data-draw="valor" data-source="shopify_pracas" data-where="praca=Florianópolis" data-field="produtos" data-fmt="brl">—</span>, dez/2025). Fora também: 10 pedidos cancelados, 4 reembolsados, 3 com pagamento expirado e 3 de valor zero (teste). Entrega lançada como item do pedido (6 pedidos de dez/2025) conta como frete. Sem endereço conta como POA, inclusive #1275 e #1276, de clientes com cadastro em SC. Pix direto e eventos: vendas de POA recebidas no Mercado Pago fora do Shopify, no extrato de 26/11/2025 a 25/11/2026; confirmadas pelo Matheus e pelo Tiago (27/11). Pix sem nenhuma pista (8 entradas) ficaram fora. De jul a 25/11/2025 falta o extrato do Mercado Pago. Fonte: Shopify, lido em 27/11.</p>
+      </div>
+    </section>
+
+    <section class="b2b-section" id="poa-acerto" aria-labelledby="poa-acerto-h">
+      <div class="b2b-section-head"><h3 class="b2b-h2 flp-sub-h" id="poa-acerto-h">3. Total e acerto</h3><span class="b2b-chip">até 26/11</span></div>
+      <div class="b2b-card">
+        <div class="b2b-scroll">
+          <table class="b2b-table b2b-calc b2b-conta">
+            <tbody data-draw="trigo-acerto-linhas"></tbody>
+          </table>
+        </div>
+        <p class="b2b-note">Fora da comissão: os dois Pix de R$ 120 ao Trigo pelo Mercado Pago (11/09 e 30/10) são reembolso de despesa (Tiago, 26/11). A confirmar: outros 3 Pix ao Trigo no Mercado Pago, 16/12/25 R$ 310, 20/12/25 R$ 92 e 30/07/26 R$ 100 (R$ 502); se forem comissão, saem do saldo.</p>
+      </div>
+    </section>
+
+    <section class="b2b-section" id="poa-abertos" aria-labelledby="poa-abertos-h">
+      <div class="b2b-section-head"><h3 class="b2b-h2 flp-sub-h" id="poa-abertos-h">4. Em aberto</h3><span class="b2b-chip">títulos do OMIE em 26/11</span></div>
+      <div class="b2b-card">
+        <div class="b2b-scroll">
+          <table class="b2b-table b2b-calc" data-source="abertos" data-row-key="nf">
+            <thead><tr><th class="l" data-field="nf">NF</th><th class="l" data-field="emissao">Emissão</th><th class="l" data-field="cliente">Cliente</th><th data-field="valor_nf">Valor da NF</th><th data-field="aberto">Em aberto</th><th class="l" data-field="parcelas">Parcelas em aberto</th><th class="l" data-field="vencido">Situação</th></tr></thead>
+            <tbody data-draw="abertos-linhas" data-ops="POA" data-nfs="0285"></tbody>
+          </table>
+        </div>
+        <p class="b2b-note">A comissão sobre esses valores já está no acerto, porque vale sobre o faturado. Vencido = parcela com vencimento antes de 26/11 e sem pagamento no OMIE.</p>
+      </div>
+    </section>
+  </section>
+
+  <section class="b2b-page" id="floripa" role="tabpanel" aria-labelledby="tab-floripa" hidden>
+    <header class="b2b-head">
+      <p class="b2b-eyebrow">Açaí Foodtech · Operação Florianópolis · até 26/11/2026</p>
+      <h1 class="b2b-title">Operação Florianópolis</h1>
+      <p class="b2b-lead">De <span data-draw="valor" data-source="floripa_resumo" data-field="periodo" data-where="chave=tudo" data-fmt="text">—</span>, Florianópolis faturou <b data-draw="valor" data-source="floripa_resumo" data-field="fat_total" data-where="chave=tudo" data-fmt="brl">—</b>: <b data-draw="valor" data-source="floripa_resumo" data-field="fat_b2b" data-where="chave=tudo" data-fmt="brl">—</b> em B2B e <b data-draw="valor" data-source="floripa_resumo" data-field="fat_b2c" data-where="chave=tudo" data-fmt="brl">—</b> em B2C. No acerto, <b data-draw="valor" data-source="b2c_resumo" data-field="saldo_quem" data-row="0" data-fmt="text">—</b> <b data-draw="valor" data-source="b2c_resumo" data-field="saldo_abs" data-row="0" data-fmt="brl">—</b>.</p>
+      <p class="b2b-meta">Conta só o que tem pagamento no Mercado Pago, NF emitida ou venda lançada por escrito no grupo; áudio só explica. Fontes: grupo Estoque Floripa Maçaix · extrato Mercado Pago 01/08–25/11 · NFs OMIE · Notion.</p>
+    </header>
+
+    <section class="b2b-section" id="floripa-resumo" aria-labelledby="floripa-resumo-h">
+      <div class="b2b-section-head flp-head"><h2 class="b2b-h2" id="floripa-resumo-h">Resumo da operação</h2>
+        <label class="flp-per">Período <select class="dash-select" data-draw="flp-periodo" data-source="floripa_resumo" data-per="floripa" aria-label="Período do resumo"></select></label></div>
+
+      <div class="flp-top">
+        <div class="b2b-card flp-fat">
+          <p class="flp-hero-label">Faturamento · <span data-draw="valor" data-source="floripa_resumo" data-per="floripa" data-where="chave=tudo" data-field="rotulo" data-fmt="text">—</span></p>
+          <div class="flp-fat-body">
+            <div>
+              <p class="flp-hero-num"><span data-draw="valor" data-source="floripa_resumo" data-per="floripa" data-where="chave=tudo" data-field="fat_total" data-fmt="brl0">—</span></p>
+              <p class="flp-var" data-draw="flp-var" data-source="floripa_resumo" data-per="floripa"></p>
+            </div>
+            <div class="flp-donut-wrap" data-draw="flp-donut" data-source="floripa_resumo" data-per="floripa" data-b2c="B2C"></div>
+          </div>
+        </div>
+        <a class="b2b-card flp-hero-card flp-hero-acerto" href="#floripa-acerto">
+          <p class="flp-hero-label">Acerto com o Fred</p>
+          <p class="flp-hero-num" data-draw="valor" data-source="b2c_resumo" data-field="saldo_abs" data-row="0" data-fmt="brl">—</p>
+          <p class="flp-hero-sub"><span data-draw="valor" data-source="b2c_resumo" data-field="saldo_quem" data-row="0" data-fmt="text">—</span> · até 26/11, não muda com o período</p>
+          <dl class="flp-ac-lines">
+            <div><dt>Dinheiro da Maçaix com o Fred</dt><dd data-draw="valor" data-source="b2c_resumo" data-field="com_fred" data-row="0" data-fmt="brl">—</dd></div>
+            <div><dt>Comissões do Fred</dt><dd data-draw="valor" data-source="b2c_resumo" data-field="comissao_total" data-row="0" data-fmt="brl">—</dd></div>
+          </dl>
+          <span class="flp-ac-link">Ver o acerto ↓</span>
+        </a>
+      </div>
+
+      <dl class="b2b-card flp-strip">
+        <div><dt>Pedidos</dt><dd><span data-draw="valor" data-source="floripa_resumo" data-per="floripa" data-where="chave=tudo" data-field="pedidos" data-fmt="int">—</span></dd><span>ticket médio <span data-draw="valor" data-source="floripa_resumo" data-per="floripa" data-where="chave=tudo" data-field="ticket" data-fmt="brl0">—</span></span></div>
+        <div><dt>Litros</dt><dd><span data-draw="valor" data-source="floripa_resumo" data-per="floripa" data-where="chave=tudo" data-field="litros" data-fmt="num1">—</span></dd><span>açaí vendido no período</span></div>
+        <div><dt>Clientes</dt><dd><span data-draw="valor" data-source="floripa_resumo" data-per="floripa" data-where="chave=tudo" data-field="clientes" data-fmt="int">—</span></dd><span><span data-draw="valor" data-source="floripa_resumo" data-per="floripa" data-where="chave=tudo" data-field="clientes_sub" data-fmt="text">—</span></span></div>
+        <div><dt>Preço médio por litro</dt><dd><span data-draw="valor" data-source="floripa_resumo" data-per="floripa" data-where="chave=tudo" data-field="pmr_litro" data-fmt="brl">—</span></dd><span>B2B <span data-draw="valor" data-source="floripa_resumo" data-per="floripa" data-where="chave=tudo" data-field="pmr_litro_b2b" data-fmt="brl">—</span> · B2C <span data-draw="valor" data-source="floripa_resumo" data-per="floripa" data-where="chave=tudo" data-field="pmr_litro_b2c" data-fmt="brl">—</span></span></div>
+      </dl>
+
+      <div class="b2b-card">
+        <div class="b2b-card-head"><h3 class="b2b-h3">Preço médio de revenda e mix por SKU</h3><span class="b2b-note"><span data-draw="valor" data-source="floripa_resumo" data-per="floripa" data-where="chave=tudo" data-field="rotulo" data-fmt="text">—</span></span></div>
+        <div class="b2b-scroll"><table class="b2b-table" data-source="floripa_sku" data-row-key="chave,sku">
+          <thead><tr><th class="l" data-field="tam">SKU</th><th class="l" data-field="pct_fat">Mix do faturamento</th><th data-field="faturamento">Faturamento</th><th data-field="litros">Litros</th><th data-field="pedidos">Pedidos</th><th data-field="preco_b2b">Preço médio B2B</th><th data-field="preco_b2c">Preço médio B2C</th><th data-field="pmr_litro">R$/litro</th></tr></thead>
+          <tbody data-draw="flp-sku-tabela" data-src="floripa_sku" data-per="floripa"></tbody>
+        </table></div>
+        <p class="b2b-note">Preço médio por unidade vendida. R$/litro pelo valor de cada item; potes vazios em cinza, fora do preço por litro.</p>
+      </div>
+
+      <div class="b2b-split">
+        <div class="b2b-card">
+          <div class="b2b-card-head"><h3 class="b2b-h3">Faturamento mensal</h3><div class="b2b-legend"><span><i class="b2b-sw b2b-sw-c0"></i>B2B</span><span><i class="b2b-sw b2b-sw-c1"></i>B2C</span></div></div>
+          <div class="flp-cols" data-draw="flp-mes-chart" data-source="floripa_mes" data-b2c="B2C" data-per="floripa"></div>
+          <p class="b2b-note">Clique num mês para ver o resumo só dele; clique de novo para voltar ao período todo.</p>
+          <details class="flp-tabela"><summary>Ver em tabela</summary>
+            <div class="b2b-scroll"><table class="b2b-table b2b-calc" data-source="floripa_mes" data-row-key="mes">
+              <thead><tr><th class="l" data-field="mes">Mês</th><th data-field="pedidos">Pedidos</th><th data-field="b2b">B2B</th><th data-field="b2c">B2C</th><th data-field="total">Total</th></tr></thead>
+              <tbody data-draw="flp-mes-linhas" data-src="floripa_mes"></tbody>
+            </table></div>
+          </details>
+        </div>
+        <div class="b2b-card">
+          <div class="b2b-card-head"><h3 class="b2b-h3">Faturamento por cliente</h3><div class="b2b-legend"><span><i class="b2b-sw b2b-sw-c0"></i>B2B</span><span><i class="b2b-sw b2b-sw-c1"></i>B2C</span></div></div>
+          <div class="b2b-bars" data-draw="flp-clientes" data-source="floripa_clientes" data-per="floripa"></div>
+          <p class="b2b-note">Passe o mouse no B2C para ver os clientes de dentro.</p>
+        </div>
+      </div>
+
+      <div class="b2b-split">
+        <div class="b2b-card">
+          <h3 class="b2b-h3">Últimas vendas B2B</h3>
+          <div class="b2b-scroll"><table class="b2b-table" data-source="floripa_vendas" data-row-key="pedido">
+            <thead><tr><th class="l" data-field="data">Data</th><th class="l" data-field="cliente">Cliente</th><th class="l" data-field="produtos">Produtos</th><th data-field="valor">Valor</th></tr></thead>
+            <tbody data-draw="flp-ultimas" data-canal="B2B" data-src="floripa_vendas" data-per="floripa"></tbody>
+          </table></div>
+        </div>
+        <div class="b2b-card">
+          <h3 class="b2b-h3">Últimas vendas B2C</h3>
+          <div class="b2b-scroll"><table class="b2b-table" data-source="floripa_vendas" data-row-key="pedido">
+            <thead><tr><th class="l" data-field="data">Data</th><th class="l" data-field="cliente">Cliente</th><th class="l" data-field="produtos">Produtos</th><th data-field="valor">Valor</th></tr></thead>
+            <tbody data-draw="flp-ultimas" data-canal="B2C" data-src="floripa_vendas" data-per="floripa"></tbody>
+          </table></div>
+        </div>
+      </div>
+      <p class="b2b-note">B2B: NFs de venda autorizadas da categoria de Florianópolis, BRODDO incluída (as NFs consomem o crédito antecipado); a NF 0236 da Eat Kitchen (julho) está na categoria de POA. B2C: vendas pagas no Mercado Pago ou lançadas no grupo, pela data do pagamento; fora o casamento e o Pix pessoal antigo do Fred, sem detalhe de venda. A venda mista de 14/11 (R$ 500) entra no total, mas não no preço por SKU. Ativo = comprou nos últimos 60 dias; novo = primeira compra no mês.</p>
+    </section>
+
+    <div class="flp-divisor"><h2 class="b2b-h2">Acerto com o Fred</h2><span class="b2b-chip">comissões e saldo até 26/11</span></div>
+
+    <section class="b2b-section" id="floripa-b2b" aria-labelledby="floripa-b2b-h">
+      <div class="b2b-section-head"><h3 class="b2b-h2 flp-sub-h" id="floripa-b2b-h">1. Vendas B2B por cliente</h3><span class="b2b-chip">NFs emitidas</span></div>
+      <div class="b2b-card">
+        <div class="b2b-scroll">
+          <table class="b2b-table b2b-calc" data-source="fred_b2b" data-row-key="cliente">
+            <thead><tr><th class="l" data-field="cliente">Cliente</th><th class="l" data-field="nfs">NFs</th><th data-field="faturado">Faturado</th><th data-field="recebido">Recebido</th><th data-field="aberto">Em aberto</th><th class="l" data-field="regra">Regra</th><th data-field="comissao">Comissão</th><th data-field="entrega">Entrega (frete)</th><th data-field="total">Fred recebe</th><th class="l" data-field="situacao">Situação</th></tr></thead>
+            <tbody data-draw="fred-b2b-linhas"></tbody>
+          </table>
+        </div>
+        <p class="b2b-note">Eat Kitchen Jurerê: 5% de comissão + 10% de entrega, todas as entregas feitas pelo Fred; na entrega, as 5 caixas vendidas a R$ 160 contam a R$ 212 (acordo do frete, Tiago 26/11). BRODDO: comissão de 20% sobre o crédito antecipado, já paga; as NFs que consomem o crédito não geram comissão nova.</p>
+      </div>
+    </section>
+
+    <section class="b2b-section" id="floripa-vendas" aria-labelledby="floripa-vendas-h">
+      <div class="b2b-section-head"><h3 class="b2b-h2 flp-sub-h" id="floripa-vendas-h">2. Vendas B2C</h3><span class="b2b-chip">pagas no Mercado Pago ou lançadas no grupo</span></div>
+      <div class="b2b-card">
+        <div class="b2b-scroll">
+          <table class="b2b-table b2b-calc" data-source="b2c_floripa" data-row-key="n">
+            <thead><tr><th class="l" data-field="informado_em">No grupo</th><th class="l" data-field="mp_data">Pago em</th><th class="l" data-field="cliente">Cliente</th><th class="l" data-field="produtos">Produtos</th><th data-field="base_comissao">Valor</th><th class="l" data-field="pagador">Onde está o dinheiro</th><th data-field="comissao">Comissão 20%</th><th class="l" data-field="obs_curta">Obs.</th></tr></thead>
+            <tbody data-draw="floripa-vendas-linhas"></tbody>
+          </table>
+        </div>
+        <p class="b2b-note">Valor = o que foi pago (Mercado Pago ou direto ao Fred). Comissão de 20% sobre esse valor.</p>
+      </div>
+    </section>
+
+    <section class="b2b-section" id="floripa-acerto" aria-labelledby="floripa-acerto-h">
+      <div class="b2b-section-head"><h3 class="b2b-h2 flp-sub-h" id="floripa-acerto-h">3. Total e acerto</h3><span class="b2b-chip">até 26/11</span></div>
+      <div class="b2b-card">
+        <div class="b2b-scroll">
+          <table class="b2b-table b2b-calc b2b-conta">
+            <tbody data-draw="fred-acerto-linhas"></tbody>
+          </table>
+        </div>
+        <p class="b2b-note">Fora do saldo até pagar: Specialisti, <span data-draw="valor" data-source="b2c_resumo" data-field="a_receber" data-row="0" data-fmt="brl">—</span> a receber (venda de 5L e consignado).</p>
+      </div>
+    </section>
+
+    <section class="b2b-section" id="floripa-duvidas" aria-labelledby="floripa-duvidas-h">
+      <div class="b2b-section-head"><h3 class="b2b-h2 flp-sub-h" id="floripa-duvidas-h">4. Em dúvida</h3><span class="b2b-chip">fora da conta</span></div>
+      <div class="b2b-card">
+        <div class="b2b-scroll">
+          <table class="b2b-table" data-source="duvidas_floripa" data-row-key="n">
+            <thead><tr><th data-field="n">#</th><th class="l" data-field="item">Item</th><th class="l" data-field="no_grupo">No grupo</th><th data-field="recebido">Recebido</th><th class="l" data-field="falta">Por que está em dúvida</th><th class="l" data-field="quem">Quem</th><th data-field="efeito_max">Efeito no saldo</th><th class="l" data-field="obs">Obs.</th></tr></thead>
+            <tbody data-draw="floripa-duvidas-linhas"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </section>
+</div>
+
+<script>
+  (function () {
+    const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['R$ ', ''] });
+    const f2 = L.format(',.2f'), f1 = L.format(',.1f'), f0 = L.format(',.0f'), brl = L.format('$,.2f'), brl0 = L.format('$,.0f');
+    window.b2bFmt = {
+      brl: (v) => brl(v), brl0: (v) => brl0(v), int: (v) => f0(v), num1: (v) => f1(v), num2: (v) => f2(v),
+      pct: (v) => f1(v) + '%', pct0: (v) => f0(v) + '%', dias: (v) => f1(v) + ' dias', text: (v) => String(v),
+      data: (s) => (s ? s.slice(8, 10) + '/' + s.slice(5, 7) + (s.slice(0, 4) !== '2026' ? '/' + s.slice(2, 4) : '') : ''),
+    };
+    window.b2bPiso = 15; // piso de margem da planilha (abas Porto Alegre e Florianópolis): 15%
+    window.b2bCurto = { MX01: '5L', MX02: '2L', MX03: '500ml', PRD00001: '240ml', P0240: 'Pote 240ml', P0006222: 'Pote 500ml' };
+  })();
+
+  dash.calc('comissoes', {
+    title: 'Comissão de cada venda por representante',
+    description: 'Uma linha por NF e por parte da comissão: a taxa da operação, ou a regra do cliente quando existe (Eat Kitchen Jurerê). Base: valor bruto da NF; na entrega da Eat Kitchen Jurerê, as caixas de 5L vendidas abaixo de R$ 212 contam como R$ 212 (acordo do frete). As NFs pagas pelo crédito antecipado da BRODDO ficam fora, porque a comissão do crédito já foi paga.',
+    inputs: ['nfs', 'taxas', 'itens'],
+    fn: window.b2bComissoes = (nfs, taxas, itens) => {
+      const r = (x) => Math.round(x * 100) / 100;
+      const out = [];
+      nfs.filter((n) => n.venda === 'Sim' && (n.operacao === 'POA' || n.operacao === 'Florianópolis') && n.credito_antecipado !== 'Sim').forEach((n) => {
+        const regras = taxas.filter((t) => t.tipo === 'Regra do cliente' && String(t.cliente_omie) === String(n.cliente_omie));
+        const partes = regras.length ? regras : taxas.filter((t) => t.tipo === 'Operação' && t.operacao === n.operacao).map((t) => ({ ...t, rep_operacao: t.operacao }));
+        partes.forEach((t) => {
+          // acordo do frete: na parte com piso, cada caixa do SKU abaixo do piso conta pelo piso
+          const extra = t.preco_base_min ? d3.sum(itens.filter((i) => i.nf === n.nf && i.sku === t.sku_preco_base),
+            (i) => +i.qtd * Math.max(0, +t.preco_base_min - +i.preco)) : 0;
+          const base = +n.valor_nf + extra;
+          out.push({
+          nf: n.nf, operacao: n.operacao, cliente: n.cliente, representante: t.representante, rep_operacao: t.rep_operacao,
+          componente: t.componente, taxa: +t.taxa_pct, regra: regras.length ? 'cliente' : 'operação', valor_nf: +n.valor_nf,
+          base: r(base), base_piso: extra > 0 ? +t.preco_base_min : null,
+          comissao: r((base * t.taxa_pct) / 100), comissao_recebido: r((+n.recebido * t.taxa_pct) / 100),
+          comissao_embalagem: r((+n.valor_embalagem * t.taxa_pct) / 100),
+          });
+        });
+      });
+      return out;
+    },
+  });
+
+  // POA de jul–dez/2025 (Tiago, 27/11/2026: a comissão do Trigo está em aberto desde jul/2025). Só a aba de POA usa estes;
+  // a aba B2B nacional continua só com 2026.
+  dash.calc('nfs_todas', { title: 'NFs de 2026 e NFs de POA de jul–dez/2025', description: 'As NFs de 2026 (POA e Florianópolis) mais as NFs da categoria de POA emitidas de 01/07 a 31/12/2025, no mesmo formato.', inputs: ['nfs', 'nfs_2025'], fn: (a, b) => b.concat(a) });
+  dash.calc('itens_todos', { title: 'Itens das NFs de 2026 e de POA de jul–dez/2025', description: 'Itens das NFs de 2026 mais os das NFs de POA de jul–dez/2025.', inputs: ['itens', 'itens_2025'], fn: (a, b) => b.concat(a) });
+  dash.calc('titulos_todos', { title: 'Títulos das NFs de 2026 e de POA de jul–dez/2025', description: 'Parcelas a receber das NFs de 2026 mais as das NFs de POA de jul–dez/2025, com pagamento.', inputs: ['titulos', 'titulos_2025'], fn: (a, b) => b.concat(a) });
+  dash.calc('comissoes_todas', { title: 'Comissão de cada venda, com POA desde jul/2025', description: 'A mesma conta de comissão por NF, sobre as NFs de 2026 e as de POA de jul–dez/2025.', inputs: ['nfs_todas', 'taxas', 'itens_todos'], fn: (n, t, i) => window.b2bComissoes(n, t, i) });
+
+  dash.calc('fred_b2b', {
+    title: 'Vendas B2B de Florianópolis por cliente, com o que o Fred recebe',
+    description: 'Uma linha por cliente que gera comissão para o Fred: NFs, faturado, recebido, regra, comissão, entrega (frete) e total. A BRODDO aparece com a comissão sobre o crédito antecipado, já paga.',
+    inputs: ['comissoes', 'nfs', 'comissao_floripa', 'abertos'],
+    fn: (comissoes, nfs, comFlp, abertos) => {
+      const r = (x) => Math.round(x * 100) / 100;
+      const nfDe = (nf) => nfs.find((n) => n.nf === nf) || {};
+      const c = comissoes.filter((x) => x.rep_operacao === 'Florianópolis');
+      const out = d3.rollups(c, (g) => {
+        const lista = Array.from(new Set(g.map((x) => x.nf))).sort();
+        const ent = g.filter((x) => x.componente === 'entrega');
+        const flp = comFlp.find((x) => x.cliente === g[0].cliente);
+        const ab = abertos.filter((a) => lista.includes(a.nf));
+        return {
+          aberto: r(d3.sum(ab, (a) => a.aberto)), vencido: r(d3.sum(ab, (a) => a.vencido)), prox_venc: d3.min(ab, (a) => a.prox_venc) || null,
+          cliente: g[0].cliente, nfs: lista.join(', '),
+          faturado: r(d3.sum(lista, (nf) => +nfDe(nf).valor_nf)), recebido: r(d3.sum(lista, (nf) => +nfDe(nf).recebido)),
+          regra: flp ? flp.regra : '',
+          comissao: r(d3.sum(g.filter((x) => x.componente === 'comissão'), (x) => x.comissao)),
+          entrega: r(d3.sum(ent, (x) => x.comissao)),
+          acordo_frete: r(d3.sum(ent, (x) => ((+x.base - +x.valor_nf) * x.taxa) / 100)),
+          situacao: 'A pagar',
+        };
+      }, (x) => x.cliente).map(([, v]) => ({ ...v, total: r(v.comissao + v.entrega) })).sort((a, b) => b.total - a.total);
+      comFlp.filter((x) => x.situacao !== 'A pagar').forEach((x) => out.push({
+        cliente: x.cliente, nfs: 'crédito antecipado', faturado: x.base, recebido: x.base, regra: x.regra,
+        comissao: x.comissao, entrega: 0, acordo_frete: 0, total: x.total, situacao: x.situacao, aberto: 0, vencido: 0, prox_venc: null,
+      }));
+      return out;
+    },
+  });
+
+  // Itens de cada venda, uma linha por SKU (campos simples: o painel não passa listas aninhadas)
+  window.b2bFlpItens = (nfs, itens, linhas) => {
+    const curto = { MX01: '5L', MX02: '2L', MX03: '500ml', PRD00001: '240ml' };
+    const SKU = { '5L': ['MX01', 5], '2L': ['MX02', 2], '500ml': ['MX03', 0.5], '240ml': ['PRD00001', 0.24] };
+    const nfsFlp = nfs.filter((n) => n.operacao === 'Florianópolis' && n.venda === 'Sim' && n.situacao === 'Autorizada');
+    const out = [];
+    nfsFlp.forEach((n) => itens.filter((i) => i.nf === n.nf).forEach((i) => out.push({
+      canal: 'B2B', pedido: 'NF ' + n.nf, data: n.emissao, cliente: n.cliente, chave: n.rede || n.cliente, venda_valor: +n.valor_nf,
+      sku: i.sku, tam: curto[i.sku] || i.produto, qtd: +i.qtd, litros: +i.litros, valor: +i.valor })));
+    linhas.filter((l) => l.tipo === 'Venda B2C' && l.base_comissao != null).forEach((l) => {
+      // itens lidos do texto de produtos ("2 × 2L e 1 × 5L")
+      const ms = Array.from(String(l.produtos || '').matchAll(/(\d+) × (5L|2L|500ml|240ml)/g));
+      ms.forEach((m) => out.push({
+        canal: 'B2C', pedido: 'B2C ' + l.n, data: l.mp_data || l.informado_em, cliente: l.cliente_chave, chave: l.cliente_chave, venda_valor: +l.base_comissao,
+        sku: SKU[m[2]][0], tam: m[2], qtd: +m[1], litros: +m[1] * SKU[m[2]][1], valor: ms.length === 1 ? +l.base_comissao : null }));
+    });
+    return out;
+  };
+
+  dash.calc('floripa_itens', {
+    title: 'Itens vendidos em Florianópolis',
+    description: 'Uma linha por SKU de cada venda: NFs de venda autorizadas da categoria de Florianópolis (BRODDO incluída) e vendas B2C do grupo, com quantidade, litros e valor. Na venda B2C com mais de um SKU, o valor do item fica vazio.',
+    inputs: ['nfs', 'itens', 'b2c_floripa'],
+    fn: (nfs, itens, linhas) => window.b2bFlpItens(nfs, itens, linhas),
+  });
+
+  // Praça do pedido do Shopify pela UF de entrega; sem endereço = retirada em POA (Tiago, 27/11)
+  window.b2bPraca = (uf) => (uf === 'RS' || !uf ? 'POA' : uf === 'MG' ? 'BH' : uf === 'SC' ? 'Florianópolis' : 'Outra');
+
+  // Funções comuns aos resumos das operações (campos simples: o painel não passa listas aninhadas)
+  window.b2bOp = {
+    hoje: '2026-11-26',
+    itensB2B(op, nfs, itens) {
+      const curto = { MX01: '5L', MX02: '2L', MX03: '500ml', PRD00001: '240ml', P0006222: 'Pote vazio 500ml', P0240: 'Pote vazio 240ml', PB02: '5L Premium', PO01: 'Polpa' };
+      const out = [];
+      nfs.filter((n) => n.operacao === op && n.venda === 'Sim' && n.situacao === 'Autorizada').forEach((n) => itens.filter((i) => i.nf === n.nf).forEach((i) => out.push({
+        canal: 'B2B', pedido: 'NF ' + n.nf, data: n.emissao, cliente: n.cliente, chave: n.rede || n.cliente, venda_valor: +n.valor_nf,
+        sku: i.sku, tam: curto[i.sku] || i.produto, qtd: +i.qtd, litros: +i.litros, valor: +i.valor })));
+      return out;
+    },
+    vendas(it) {
+      return d3.rollups(it, (g) => ({
+        canal: g[0].canal, pedido: g[0].pedido, data: g[0].data, cliente: g[0].cliente, chave: g[0].chave, valor: g[0].venda_valor,
+        produtos: g.some((i) => i.sku) ? g.filter((i) => i.sku).map((i) => i.qtd + ' × ' + i.tam).join(', ') : (String(g[0].pedido).startsWith('Evento') ? 'Evento' : 'Pix') + ', sem detalhe de produto',
+        litros: d3.sum(g, (i) => i.litros),
+      }), (i) => i.pedido).map(([, v]) => v).sort((a, b) => d3.descending(a.data, b.data));
+    },
+    resumo(v, it) {
+      const r = (x) => (x == null || !isFinite(x) ? null : Math.round(x * 100) / 100);
+      const corte = '2026-09-27';
+      const b2b = v.filter((x) => x.canal === 'B2B'), b2c = v.filter((x) => x.canal === 'B2C');
+      const lit = (xs) => d3.sum(xs, (x) => +x.litros), fat = (xs) => d3.sum(xs, (x) => x.valor);
+      // preço por litro: só itens de açaí com valor próprio (sem potes vazios e sem a venda B2C mista)
+      const pl = (xs) => { const a = xs.filter((i) => +i.litros > 0 && i.valor != null); const L = d3.sum(a, (i) => +i.litros); return L ? r(d3.sum(a, (i) => +i.valor) / L) : null; };
+      const ativos = (xs) => new Set(xs.filter((x) => x.data >= corte).map((x) => x.chave)).size;
+      const porCli = d3.rollup(v, (g) => g.length, (x) => x.canal + '|' + x.chave);
+      const ped = d3.rollups(it.filter((y) => y.sku), (g) => new Set(g.map((y) => y.pedido)).size, (y) => y.tam).sort((a, b) => b[1] - a[1]);
+      const dm = (s) => s.slice(8, 10) + '/' + s.slice(5, 7) + (s.slice(0, 4) !== window.b2bOp.hoje.slice(0, 4) ? '/' + s.slice(2, 4) : '');
+      return [{
+        periodo: (() => { const ini = d3.min(v, (x) => x.data), h = window.b2bOp.hoje, ano = ini.slice(0, 4) !== h.slice(0, 4); return dm(ini) + ' a ' + dm(h) + (ano ? '/' + h.slice(2, 4) : ''); })(),
+        fat_total: r(fat(v)), fat_b2b: r(fat(b2b)), fat_b2c: r(fat(b2c)), n_b2b: b2b.length, n_b2c: b2c.length, pedidos: v.length,
+        pct_b2b: r((fat(b2b) / fat(v)) * 100), pct_b2c: r((fat(b2c) / fat(v)) * 100),
+        ticket_b2b: r(fat(b2b) / b2b.length), ticket_b2c: b2c.length ? r(fat(b2c) / b2c.length) : null,
+        litros: r(lit(v)), pmr_litro: pl(it), pmr_litro_b2b: pl(it.filter((i) => i.canal === 'B2B')), pmr_litro_b2c: pl(it.filter((i) => i.canal === 'B2C')),
+        ativos_b2b: ativos(b2b), ativos_b2c: ativos(b2c), ativos: ativos(b2b) + ativos(b2c),
+        clientes: porCli.size, recompra: Array.from(porCli.values()).filter((n) => n > 1).length,
+        sku_top: ped.length ? ped[0][0] : null, sku_top_pedidos: ped.length ? ped[0][1] : null,
+        pedidos_com_sku: new Set(it.filter((y) => y.sku).map((y) => y.pedido)).size,
+      }];
+    },
+    clientes(v, top, rotuloB2C) {
+      const r = (x) => Math.round(x * 100) / 100;
+      const tot = d3.sum(v, (x) => x.valor);
+      const brl = (x) => 'R$ ' + x.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      const cli = (g) => ({ nome: g[0].chave, faturamento: r(d3.sum(g, (x) => x.valor)), pedidos: g.length, ultima: d3.max(g, (x) => x.data) });
+      let b2b = d3.rollups(v.filter((x) => x.canal === 'B2B'), cli, (x) => x.chave).map(([, x]) => ({ ...x, canal: 'B2B', pct: r((x.faturamento / tot) * 100), detalhe: '' }))
+        .sort((a, b) => b.faturamento - a.faturamento);
+      if (top && b2b.length > top) {
+        const resto = b2b.slice(top);
+        b2b = b2b.slice(0, top).concat([{ nome: 'Outros · ' + resto.length + ' clientes', canal: 'B2B', faturamento: r(d3.sum(resto, (x) => x.faturamento)),
+          pedidos: d3.sum(resto, (x) => x.pedidos), ultima: d3.max(resto, (x) => x.ultima), pct: r((d3.sum(resto, (x) => x.faturamento) / tot) * 100),
+          detalhe: resto.map((c) => c.nome + ': ' + brl(c.faturamento)).join(' | ') }]);
+      }
+      const b2cV = v.filter((x) => x.canal === 'B2C');
+      if (!b2cV.length) return b2b;
+      const dentro = d3.rollups(b2cV, cli, (x) => x.chave).map(([, x]) => x).sort((a, b) => b.faturamento - a.faturamento);
+      const fb2c = r(d3.sum(b2cV, (x) => x.valor));
+      const detalhe = dentro.map((c) => c.nome + ': ' + brl(c.faturamento) + (c.pedidos > 1 ? ' (' + c.pedidos + ' compras)' : '')).join(' | ');
+      return b2b.concat([{ nome: (rotuloB2C || 'B2C') + ' · ' + dentro.length + ' clientes', canal: 'B2C', faturamento: fb2c, pedidos: b2cV.length, ultima: d3.max(b2cV, (x) => x.data), pct: r((fb2c / tot) * 100), detalhe }])
+        .sort((a, b) => (a.nome.startsWith('Outros') ? 1 : b.nome.startsWith('Outros') ? -1 : b.faturamento - a.faturamento));
+    },
+    sku(it) {
+      const r = (x) => (x == null || !isFinite(x) ? null : Math.round(x * 100) / 100);
+      const ordem = ['5L', '2L', '500ml', '240ml', 'Pote vazio 500ml', 'Pote vazio 240ml'];
+      return d3.rollups(it.filter((i) => i.sku), (g) => {
+        const b2b = g.filter((i) => i.canal === 'B2B'), b2c = g.filter((i) => i.canal === 'B2C'), b2cP = b2c.filter((i) => i.valor != null);
+        const comPreco = g.filter((i) => i.valor != null);
+        return {
+          sku: g[0].sku, tam: g[0].tam, pedidos: new Set(g.map((i) => i.pedido)).size,
+          qtd_b2b: d3.sum(b2b, (i) => i.qtd), qtd_b2c: d3.sum(b2c, (i) => i.qtd), litros: r(d3.sum(g, (i) => i.litros)),
+          faturamento: r(d3.sum(comPreco, (i) => i.valor)),
+          preco_b2b: b2b.length ? r(d3.sum(b2b, (i) => i.valor) / d3.sum(b2b, (i) => i.qtd)) : null,
+          preco_b2c: b2cP.length ? r(d3.sum(b2cP, (i) => i.valor) / d3.sum(b2cP, (i) => i.qtd)) : null,
+          pmr_litro: r(d3.sum(comPreco, (i) => i.valor) / d3.sum(comPreco, (i) => i.litros)),
+        };
+      }, (i) => i.tam).map(([, x]) => x).sort((a, b) => ordem.indexOf(a.tam) - ordem.indexOf(b.tam));
+    },
+    rot(k) {
+      const nomes = { '01': 'jan', '02': 'fev', '03': 'mar', '04': 'abr', '05': 'mai', '06': 'jun', '07': 'jul', '08': 'ago', '09': 'set', '10': 'out', '11': 'nov', '12': 'dez' };
+      return nomes[k.slice(5, 7)] + '/' + k.slice(2, 4);
+    },
+    // Janelas móveis até hoje (Tiago, 27/11/2026): último mês, 3, 6 e 9 meses, último ano; depois o mês a mês
+    janelas: [['u1', 1, 'Último mês'], ['u3', 3, 'Últimos 3 meses'], ['u6', 6, 'Últimos 6 meses'], ['u9', 9, 'Últimos 9 meses'], ['u12', 12, 'Último ano']],
+    menosMeses(iso, n) {   // mesma data n meses antes; no mês mais curto, o último dia
+      const dt = new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1 - n, 1));
+      const ult = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + 1, 0)).getUTCDate();
+      dt.setUTCDate(Math.min(+iso.slice(8, 10), ult)); return dt.toISOString().slice(0, 10);
+    },
+    maisDias(iso, n) { const dt = new Date(iso + 'T00:00:00Z'); dt.setUTCDate(dt.getUTCDate() + n); return dt.toISOString().slice(0, 10); },
+    // intervalo de cada chave de período: null = desde o início; 'u3' = de hoje menos 3 meses (+1 dia) até hoje; '2026-10' = o mês
+    intervalo(k) {
+      const O = window.b2bOp, j = O.janelas.find((x) => x[0] === k);
+      if (k === 'tudo') return null;
+      if (j) return { ini: O.maisDias(O.menosMeses(O.hoje, j[1]), 1), fim: O.hoje, n: j[1] };
+      return { ini: k + '-01', fim: k + '-31' };
+    },
+    dentro(k) { const p = window.b2bOp.intervalo(k); return p ? (x) => x.data >= p.ini && x.data <= p.fim : () => true; },
+    fmtIntervalo(ini, fim) {
+      const ano = ini.slice(0, 4) !== fim.slice(0, 4), f = (s) => s.slice(8, 10) + '/' + s.slice(5, 7) + (ano ? '/' + s.slice(2, 4) : '');
+      return f(ini) + ' a ' + f(fim);
+    },
+    // Linhas para cada período: 'tudo' (desde o início), as janelas móveis com venda e cada mês com venda, do mais recente ao mais antigo
+    porPeriodo(xs, fn) {
+      const O = window.b2bOp, meses = Array.from(new Set(xs.map((x) => x.data.slice(0, 7)))).sort().reverse();
+      const chaves = [['tudo', 'Desde o início', 'tudo']]
+        .concat(O.janelas.filter(([k]) => xs.some(O.dentro(k))).map(([k, , rot]) => [k, rot, 'janela']), meses.map((k) => [k, O.rot(k), 'mes']));
+      return chaves.flatMap(([k, rot, tipo]) => fn(O.dentro(k), k).map((row) => ({ chave: k, rotulo: rot, tipo, ...row })));
+    },
+    resumoPer(v, it) {
+      const r = (x) => (x == null || !isFinite(x) ? null : Math.round(x * 100) / 100);
+      const primeira = d3.rollup(v, (g) => d3.min(g, (x) => x.data), (x) => x.canal + '|' + x.chave);
+      const fatMes = d3.rollup(v, (g) => d3.sum(g, (x) => x.valor), (x) => x.data.slice(0, 7));
+      const O = window.b2bOp, inicio = d3.min(v, (x) => x.data);
+      return O.porPeriodo(v, (dentro, k) => {
+        const vs = v.filter(dentro), is = it.filter(dentro), p = O.intervalo(k), jan = O.janelas.find((x) => x[0] === k);
+        const base = O.resumo(vs, is)[0];
+        const clis = Array.from(new Set(vs.map((x) => x.canal + '|' + x.chave)));
+        const novos = p ? clis.filter((c) => primeira.get(c) >= p.ini).length : 0;
+        // comparação com o período anterior de mesmo tamanho; se ele começa antes do primeiro dado, não compara
+        let ant = null, antRot = null, parcial = false;
+        if (jan) {
+          const pf = O.maisDias(p.ini, -1), pi = O.maisDias(O.menosMeses(pf, jan[1]), 1);
+          parcial = pi < inicio; ant = d3.sum(v.filter((x) => x.data >= pi && x.data <= pf), (x) => x.valor);
+          antRot = jan[1] === 1 ? 'o mês anterior' : jan[1] === 12 ? 'o ano anterior' : 'os ' + jan[1] + ' meses anteriores';
+        } else if (k !== 'tudo') {
+          const y = +k.slice(0, 4), m = +k.slice(5, 7), pk = m === 1 ? (y - 1) + '-12' : y + '-' + String(m - 1).padStart(2, '0');
+          parcial = pk < inicio.slice(0, 7); ant = fatMes.get(pk) || 0; antRot = O.rot(pk);
+        }
+        return [{ ...base, periodo: k === 'tudo' ? base.periodo : jan ? O.fmtIntervalo(p.ini, p.fim) : O.rot(k), ticket: r(base.fat_total / base.pedidos),
+          ant_parcial: parcial ? 'dados só desde ' + O.fmtIntervalo(inicio, O.hoje).split(' a ')[0] : null,
+          clientes_sub: k === 'tudo' ? base.ativos + ' ativos nos últimos 60 dias · ' + base.recompra + ' compraram mais de uma vez'
+            : novos + (novos === 1 ? ' novo · ' : ' novos · ') + (clis.length - novos) + ' já compravam',
+          var_ant: k !== 'tudo' && ant && !parcial ? r((base.fat_total / ant - 1) * 100) : null, ant_rotulo: antRot, ant_valor: parcial ? null : ant }];
+      });
+    },
+    skuPer(it) {
+      return window.b2bOp.porPeriodo(it, (dentro) => {
+        const rows = window.b2bOp.sku(it.filter(dentro));
+        const tot = d3.sum(rows, (x) => x.faturamento);
+        const acai = rows.filter((x) => x.litros > 0);
+        const top = acai.length ? acai.reduce((a, b) => (b.pedidos > a.pedidos ? b : a)) : null;
+        return rows.map((x) => ({ ...x, pct_fat: tot ? Math.round((x.faturamento / tot) * 1000) / 10 : 0, top: top && x.sku === top.sku ? 'Sim' : 'Não' }));
+      });
+    },
+    clientesPer(v, top, rot) {
+      return window.b2bOp.porPeriodo(v, (dentro) => window.b2bOp.clientes(v.filter(dentro), top, rot));
+    },
+    mes(v) {
+      const nomes = { '01': 'jan', '02': 'fev', '03': 'mar', '04': 'abr', '05': 'mai', '06': 'jun', '07': 'jul', '08': 'ago', '09': 'set', '10': 'out', '11': 'nov', '12': 'dez' };
+      const ini = d3.min(v, (x) => x.data).slice(0, 7), fim = d3.max(v, (x) => x.data).slice(0, 7);
+      const todos = [];
+      for (let y = +ini.slice(0, 4), m = +ini.slice(5, 7); (y + '-' + String(m).padStart(2, '0')) <= fim; m === 12 ? (y++, m = 1) : m++) todos.push(y + '-' + String(m).padStart(2, '0'));
+      const tem = d3.rollups(v, (g) => ({
+        mes: g[0].data.slice(0, 7), rotulo: nomes[g[0].data.slice(5, 7)] + '/' + g[0].data.slice(2, 4), pedidos: g.length,
+        b2b: d3.sum(g.filter((x) => x.canal === 'B2B'), (x) => x.valor), b2c: d3.sum(g.filter((x) => x.canal === 'B2C'), (x) => x.valor),
+        total: d3.sum(g, (x) => x.valor),
+      }), (x) => x.data.slice(0, 7)).map(([, x]) => x);
+      return todos.map((k) => tem.find((x) => x.mes === k) || { mes: k, rotulo: nomes[k.slice(5, 7)] + '/' + k.slice(2, 4), pedidos: 0, b2b: 0, b2c: 0, total: 0 });
+    },
+  };
+
+  dash.calc('floripa_vendas', { title: 'Vendas de Florianópolis, B2B e B2C', description: 'Uma linha por venda: data, canal, cliente, produtos, litros e valor.', inputs: ['floripa_itens'], fn: (it) => window.b2bOp.vendas(it) });
+  dash.calc('floripa_resumo', { title: 'Resumo da operação de Florianópolis', description: 'Para cada período (desde o início, último mês, últimos 3, 6 e 9 meses e último ano até hoje, e cada mês com venda): faturamento total, B2B e B2C, ticket médio, clientes ativos (compra nos últimos 60 dias), clientes no período e recompra, preço médio por litro e SKU presente em mais pedidos.', inputs: ['floripa_vendas', 'floripa_itens'], fn: (v, it) => window.b2bOp.resumoPer(v, it) });
+  dash.calc('floripa_clientes', { title: 'Florianópolis por cliente', description: 'Faturamento, pedidos e última compra de cada cliente B2B, e o B2C somado com os clientes dentro.', inputs: ['floripa_vendas'], fn: (v) => window.b2bOp.clientesPer(v) });
+  dash.calc('floripa_sku', { title: 'Florianópolis por SKU', description: 'Por SKU: pedidos, quantidade B2B e B2C, litros, faturamento, preço médio por unidade em cada canal e R$ por litro. A venda B2C com mais de um SKU entra na quantidade, mas não no preço médio.', inputs: ['floripa_itens'], fn: (it) => window.b2bOp.skuPer(it) });
+  dash.calc('floripa_mes', { title: 'Florianópolis por mês', description: 'Pedidos e faturamento B2B, B2C e total por mês.', inputs: ['floripa_vendas'], fn: (v) => window.b2bOp.mes(v) });
+
+  dash.calc('poa_itens', {
+    title: 'Itens vendidos em POA',
+    description: 'Desde jul/2025: uma linha por SKU de cada NF de venda autorizada da categoria de POA e de cada pedido pago do Shopify entregue no RS ou retirado (valor dos produtos com o desconto rateado, sem frete), e uma linha por venda de POA paga no Mercado Pago fora do Shopify (Pix direto ou dia de evento, sem detalhe de produto).',
+    inputs: ['nfs_todas', 'itens_todos', 'shopify_itens', 'shopify_pedidos', 'b2c_poa_mp'],
+    fn: (nfs, itens, si, sp, mp) => window.b2bOp.itensB2B('POA', nfs, itens).concat(
+      si.filter((i) => i.valido === 'Sim' && +i.qtd > 0).map((i) => ({ i, ped: sp.find((p) => p.pedido === i.pedido) || {} }))
+        .filter(({ ped }) => window.b2bPraca(ped.uf) === 'POA')
+        .map(({ i, ped }) => ({ canal: 'B2C', pedido: 'Shopify ' + i.pedido, data: i.data, cliente: i.cliente, chave: i.cliente, venda_valor: +ped.produtos,
+          sku: i.sku, tam: i.tam, qtd: +i.qtd, litros: +i.litros, valor: +i.valor_liq })),
+      mp.map((m) => ({ canal: 'B2C', pedido: (m.tipo === 'Evento' ? 'Evento ' : 'Pix ') + m.mp_id, data: m.data, cliente: m.cliente, chave: m.chave,
+        venda_valor: +m.valor, sku: '', tam: '', qtd: 0, litros: 0, valor: +m.valor }))),
+  });
+  dash.calc('poa_vendas', { title: 'Vendas de POA, B2B e Shopify', description: 'Uma linha por venda: data, canal, cliente, produtos, litros e valor.', inputs: ['poa_itens'], fn: (it) => window.b2bOp.vendas(it) });
+  dash.calc('poa_resumo', { title: 'Resumo da operação de POA', description: 'Para cada período (desde o início, último mês, últimos 3, 6 e 9 meses e último ano até hoje, e cada mês com venda): faturamento total, B2B e Shopify, ticket médio, clientes ativos (compra nos últimos 60 dias), clientes no período e recompra, preço médio por litro (só B2B: o Shopify não tem detalhe de produto) e SKU presente em mais pedidos.', inputs: ['poa_vendas', 'poa_itens'], fn: (v, it) => window.b2bOp.resumoPer(v, it) });
+  dash.calc('poa_clientes', { title: 'POA por cliente', description: 'Faturamento, pedidos e última compra de cada cliente B2B (as 10 maiores redes e as outras somadas) e o B2C (Shopify e Pix) somado.', inputs: ['poa_vendas'], fn: (v) => window.b2bOp.clientesPer(v, 10, 'B2C') });
+  dash.calc('poa_sku', { title: 'POA por SKU', description: 'Por SKU (só NFs, o Shopify não tem detalhe de produto): pedidos, quantidade, litros, faturamento, preço médio e R$ por litro.', inputs: ['poa_itens'], fn: (it) => window.b2bOp.skuPer(it) });
+  dash.calc('poa_mes', { title: 'POA por mês', description: 'Pedidos e faturamento B2B, Shopify e total por mês.', inputs: ['poa_vendas'], fn: (v) => window.b2bOp.mes(v) });
+
+  dash.calc('abertos', {
+    title: 'Títulos em aberto por NF',
+    description: 'Para cada NF de venda com parcela não paga no OMIE: valor em aberto, parte vencida (vencimento antes de hoje) e próximo vencimento.',
+    inputs: ['titulos_todos', 'nfs_todas'],
+    fn: (titulos, nfs) => {
+      const r = (x) => Math.round(x * 100) / 100, hoje = window.b2bOp.hoje;
+      const abertas = titulos.filter((t) => t.situacao !== 'RECEBIDO' && +t.valor - +(t.valor_pago || 0) > 0.005);
+      return d3.rollups(abertas, (g) => {
+        const n = nfs.find((x) => x.nf === g[0].nf) || {};
+        const falta = (t) => +t.valor - +(t.valor_pago || 0);
+        return { nf: g[0].nf, operacao: n.operacao, cliente: n.cliente, rede: n.rede, emissao: n.emissao, valor_nf: +n.valor_nf,
+          aberto: r(d3.sum(g, falta)), vencido: r(d3.sum(g.filter((t) => t.vencimento < hoje), falta)),
+          prox_venc: d3.min(g.filter((t) => t.vencimento >= hoje), (t) => t.vencimento) || null,
+          parcelas: g.map((t) => t.parcela + ' ' + t.vencimento.slice(8, 10) + '/' + t.vencimento.slice(5, 7)).join(', ') };
+      }, (t) => t.nf).map(([, x]) => x).sort((a, b) => d3.ascending(a.prox_venc || '', b.prox_venc || ''));
+    },
+  });
+
+  dash.calc('poa_aberto', {
+    title: 'Em aberto em POA',
+    description: 'Soma dos títulos em aberto das NFs de POA, parte vencida e próximo vencimento.',
+    inputs: ['abertos'],
+    fn: (ab) => {
+      const r = (x) => Math.round(x * 100) / 100, a = ab.filter((x) => x.operacao === 'POA');
+      const venc = d3.sum(a, (x) => x.vencido), prox = d3.min(a, (x) => x.prox_venc);
+      const dm = (s) => (s ? s.slice(8, 10) + '/' + s.slice(5, 7) : '');
+      return [{ aberto: r(d3.sum(a, (x) => x.aberto)), vencido: r(venc), nfs: a.length,
+        texto: a.length + ' NFs · ' + (venc > 0 ? 'há parcela vencida' : 'nada vencido, próximo vencimento ' + dm(prox)) }];
+    },
+  });
+
+  dash.calc('trigo_b2b', {
+    title: 'Vendas B2B de POA por cliente, com a comissão do Trigo',
+    description: 'Desde jul/2025, uma linha por rede que gera comissão para o representante de POA: NFs, faturado, recebido, em aberto (a vencer ou vencido), regra e comissão. A Eat Kitchen Jurerê aparece à parte, com a comissão repartida (5%), inclusive nas NFs da categoria de Florianópolis.',
+    inputs: ['comissoes_todas', 'nfs_todas', 'abertos'],
+    fn: (comissoes, nfs, abertos) => {
+      const r = (x) => Math.round(x * 100) / 100;
+      const nfDe = (nf) => nfs.find((n) => n.nf === nf) || {};
+      const c = comissoes.filter((x) => x.rep_operacao === 'POA').map((x) => ({ ...x, grupo: x.regra === 'cliente' ? x.cliente + ' (repartida)' : (nfDe(x.nf).rede || x.cliente) }));
+      return d3.rollups(c, (g) => {
+        const lista = Array.from(new Set(g.map((x) => x.nf)));
+        const ab = abertos.filter((a) => lista.includes(a.nf));
+        return { cliente: g[0].grupo, nfs: lista.length, faturado: r(d3.sum(lista, (nf) => +nfDe(nf).valor_nf)), recebido: r(d3.sum(lista, (nf) => +nfDe(nf).recebido)),
+          aberto: r(d3.sum(ab, (a) => a.aberto)), vencido: r(d3.sum(ab, (a) => a.vencido)), prox_venc: d3.min(ab, (a) => a.prox_venc) || null,
+          taxa: g[0].taxa, regra: g[0].taxa + '% ' + (g[0].regra === 'cliente' ? '(comissão repartida com o Fred)' : 'da operação'),
+          comissao: r(d3.sum(g, (x) => x.comissao)), comissao_aberto: r(d3.sum(ab, (a) => (a.aberto * g[0].taxa) / 100)) };
+      }, (x) => x.grupo).map(([, x]) => x).sort((a, b) => b.faturado - a.faturado);
+    },
+  });
+
+  dash.calc('shopify_pracas', {
+    title: 'Pedidos pagos do Shopify por praça',
+    description: 'Pedidos pagos do Shopify desde jul/2025 por praça da entrega: RS e retirada em POA, MG em BH, SC em Florianópolis.',
+    inputs: ['shopify_pedidos'],
+    fn: (sp) => d3.rollups(sp.filter((p) => p.valido === 'Sim'), (g) => ({ praca: window.b2bPraca(g[0].uf), pedidos: g.length,
+      produtos: Math.round(d3.sum(g, (p) => +p.produtos) * 100) / 100 }), (p) => window.b2bPraca(p.uf)).map(([, x]) => x),
+  });
+
+  dash.calc('trigo_b2c', {
+    title: 'Vendas B2C de POA com a comissão do Trigo',
+    description: 'Desde jul/2025: pedidos pagos do Shopify entregues no RS ou retirados (produtos com desconto, sem frete) e vendas de POA recebidas no Mercado Pago fora do Shopify (Pix direto e dias de evento), com 10% de comissão.',
+    inputs: ['shopify_pedidos', 'b2c_poa_mp'],
+    fn: (sp, mp) => sp.filter((p) => p.valido === 'Sim' && window.b2bPraca(p.uf) === 'POA').map((p) => ({ pedido: p.pedido, canal: 'Shopify', data: p.data, cliente: p.cliente,
+        cidade: p.uf ? p.cidade + ' · ' + p.uf : 'retirada', produtos: +p.produtos, frete: +p.frete, comissao: Math.round(+p.produtos * 10) / 100 }))
+      .concat(mp.map((m) => ({ pedido: m.tipo, canal: m.tipo, data: m.data, cliente: m.cliente, cidade: m.pista,
+        produtos: +m.valor, frete: 0, comissao: Math.round(+m.valor * 10) / 100 })))
+      .sort((a, b) => d3.ascending(a.data, b.data)),
+  });
+
+  dash.calc('trigo_acerto', {
+    title: 'Acerto com o Trigo',
+    description: 'Comissão do representante de POA: 10% das NFs de POA, 5% da Eat Kitchen Jurerê (repartida), 10% dos produtos dos pedidos pagos do Shopify de POA (sem frete), 10% das vendas de POA por Pix direto e 10% dos dias de evento, tudo desde jul/2025; menos o que já foi pago (nada desde jul/2025, Tiago 27/11).',
+    inputs: ['trigo_b2b', 'trigo_b2c'],
+    fn: (b2b, b2c) => {
+      const r = (x) => Math.round(x * 100) / 100;
+      const PAGO = 0; // Tiago, 27/11/2026: nenhuma comissão paga ao Trigo desde jul/2025
+      const op = b2b.filter((x) => !x.cliente.endsWith('(repartida)')), rep = b2b.filter((x) => x.cliente.endsWith('(repartida)'));
+      const shop = b2c.filter((x) => x.canal === 'Shopify'), pix = b2c.filter((x) => x.canal === 'Pix'), ev = b2c.filter((x) => x.canal === 'Evento');
+      const cOp = d3.sum(op, (x) => x.comissao), cRep = d3.sum(rep, (x) => x.comissao), cShop = d3.sum(shop, (x) => x.comissao), cPix = d3.sum(pix, (x) => x.comissao), cEv = d3.sum(ev, (x) => x.comissao);
+      const total = cOp + cRep + cShop + cPix + cEv;
+      return [{ fat_op: r(d3.sum(op, (x) => x.faturado)), com_op: r(cOp), fat_rep: r(d3.sum(rep, (x) => x.faturado)), com_rep: r(cRep),
+        fat_shop: r(d3.sum(shop, (x) => x.produtos)), n_shop: shop.length, com_shop: r(cShop),
+        fat_pix: r(d3.sum(pix, (x) => x.produtos)), n_pix: pix.length, com_pix: r(cPix), fat_ev: r(d3.sum(ev, (x) => x.produtos)), n_ev: ev.length, com_ev: r(cEv), total: r(total), pago: PAGO, saldo: r(total - PAGO),
+        aberto: r(d3.sum(b2b, (x) => x.aberto)), vencido: r(d3.sum(b2b, (x) => x.vencido)), com_aberto: r(d3.sum(b2b, (x) => x.comissao_aberto)) }];
+    },
+  });
+
+  dash.calc('b2c_resumo', {
+    title: 'Resumo do que foi informado no grupo de Florianópolis',
+    description: 'Vendas B2C (total, no Mercado Pago, pagas ao Fred e comissão), o que falta receber da Specialisti e o acerto com o Fred: o dinheiro da Maçaix que está com ele (Pix pessoal e casamento da Bea) menos as comissões B2C e B2B a pagar, e a faixa em que o saldo pode ficar conforme as respostas das dúvidas.',
+    inputs: ['b2c_floripa', 'fred_b2b', 'duvidas_floripa'],
+    fn: (linhas, fredB2b, duvidas) => {
+      const r = (x) => Math.round(x * 100) / 100;
+      const b2c = linhas.filter((l) => l.tipo === 'Venda B2C' && l.base_comissao != null);
+      const evento = linhas.filter((l) => l.tipo === 'Evento cobrado');
+      const pix = d3.sum(linhas.filter((l) => l.tipo === 'Recebido pelo Fred'), (l) => +l.valor);
+      const comB2c = d3.sum(b2c, (l) => +l.comissao);
+      const aPagar = fredB2b.filter((c) => c.situacao === 'A pagar');
+      const comB2b = d3.sum(aPagar, (c) => +c.total);
+      const comFred = pix + d3.sum(evento, (l) => +l.valor);
+      const saldo = comFred - comB2c - comB2b;
+      return [{
+        vendas: b2c.length,
+        bruto: r(d3.sum(b2c, (l) => +l.base_comissao)),
+        recebido_mp: r(d3.sum(b2c, (l) => +l.mp_valor || 0)),
+        fora_mp: r(d3.sum(b2c.filter((l) => !l.mp_valor), (l) => +l.valor)),
+        comissao: r(d3.sum(b2c, (l) => +l.comissao)),
+        evento_macaix: r(d3.sum(evento, (l) => +l.valor)),
+        pix_fred: r(pix), com_fred: r(comFred), comissao_b2b: r(comB2b), comissao_total: r(comB2c + comB2b),
+        b2b_comissao: r(d3.sum(aPagar, (c) => +c.comissao)), b2b_entrega: r(d3.sum(aPagar, (c) => +c.entrega)),
+        acordo_frete: r(d3.sum(aPagar, (c) => +c.acordo_frete)), b2c_vendas_valor: r(d3.sum(b2c, (l) => +l.base_comissao)),
+        saldo: r(saldo), saldo_abs: r(Math.abs(saldo)), saldo_quem: saldo >= 0 ? 'o Fred deve à Maçaix' : 'a Maçaix deve ao Fred',
+        n_duvidas: duvidas.length,
+        saldo_min: r(saldo + d3.sum(duvidas, (x) => (x.efeito_min == null ? 0 : +x.efeito_min))),
+        saldo_max: r(saldo + d3.sum(duvidas, (x) => (x.efeito_max == null ? 0 : +x.efeito_max))),
+        a_receber: r(d3.sum(linhas.filter((l) => l.situacao === 'A receber'), (l) => +l.valor)),
+      }];
+    },
+  });
+
+  dash.calc('comissao_floripa', {
+    title: 'Comissão do representante de Florianópolis, cliente por cliente',
+    description: 'Cada cliente que gera comissão para o representante de Florianópolis: as vendas, a base, a regra, a comissão, a entrega e se já foi paga. A BRODDO paga comissão sobre o crédito antecipado, e não sobre as NFs que consomem esse crédito.',
+    inputs: ['comissoes', 'nfs', 'notion_fin'],
+    fn: (comissoes, nfs, notionFin) => {
+      const r = (x) => Math.round(x * 100) / 100;
+      const dm = (s) => (s ? s.slice(8, 10) + '/' + s.slice(5, 7) : '');
+      const lista = (xs) => (xs.length > 1 ? xs.slice(0, -1).join(', ') + ' e ' + xs[xs.length - 1] : xs[0] || '');
+      const out = [];
+      const c = comissoes.filter((x) => x.rep_operacao === 'Florianópolis');
+      d3.rollups(c, (g) => g, (x) => x.cliente).forEach(([cliente, g]) => {
+        const nfsCli = Array.from(new Set(g.map((x) => x.nf))).sort();
+        const daNf = (nf) => g.find((x) => x.nf === nf);
+        const comissao = d3.sum(g.filter((x) => x.componente === 'comissão'), (x) => x.comissao);
+        const entrega = d3.sum(g.filter((x) => x.componente === 'entrega'), (x) => x.comissao);
+        out.push({
+          cliente,
+          vendas: (nfsCli.length > 1 ? 'NFs ' : 'NF ') + lista(nfsCli.map((nf) => nf + (daNf(nf).operacao !== 'Florianópolis' ? ' (categoria de ' + daNf(nf).operacao + ')' : ''))),
+          base: r(d3.sum(nfsCli, (nf) => daNf(nf).valor_nf)),
+          regra: d3.rollups(g, (h) => [h[0].taxa, d3.max(h, (x) => x.base_piso)], (x) => x.componente)
+            .map(([comp, [taxa, piso]]) => taxa + '% de ' + comp + (piso ? ' (caixas abaixo de R$ ' + piso + ' contadas a R$ ' + piso + ')' : '')).join(' + '),
+          comissao: r(comissao), entrega: r(entrega), total: r(comissao + entrega), situacao: 'A pagar',
+        });
+      });
+      out.sort((a, b) => b.total - a.total);
+      notionFin.filter((m) => m.tipo === 'Comissão' && m.operacao === 'Florianópolis').forEach((m) => {
+        const credito = notionFin.find((x) => x.tipo === 'Recebimento' && x.pedido === m.pedido);
+        const consomem = nfs.filter((n) => n.operacao === 'Florianópolis' && n.venda === 'Sim' && n.credito_antecipado === 'Sim');
+        const nomes = Array.from(new Set(consomem.map((n) => n.cliente)));
+        out.push({
+          cliente: nomes.length === 1 ? nomes[0] : m.cliente,
+          vendas: 'Crédito antecipado recebido em ' + dm(credito && credito.data) + '. As NFs ' + lista(consomem.map((n) => n.nf).sort()) + ' consomem o crédito e não geram comissão nova',
+          base: credito ? +credito.valor : null,
+          regra: credito ? r((m.valor / credito.valor) * 100) + '% sobre o crédito' : 'sobre o crédito',
+          comissao: +m.valor, entrega: 0, total: +m.valor, situacao: 'Paga em ' + dm(m.data),
+        });
+      });
+      return out;
+    },
+  });
+
+  dash.calc('resumo', {
+    title: 'Resumo por operação',
+    description: 'Faturamento, NFs, clientes, litros, PMR por litro, recebido e prazo de recebimento de cada operação (só NFs de venda autorizadas), e a comissão do representante da operação, inclusive a que ele recebe por regra de cliente em NF da outra operação.',
+    inputs: ['nfs', 'titulos', 'taxas', 'comissoes'],
+    fn: (nfs, titulos, taxas, comissoes) => {
+      const r = (x, d = 2) => (x == null || !isFinite(x) ? null : Math.round(x * 10 ** d) / 10 ** d);
+      const dias = (a, b) => (Date.parse(a) - Date.parse(b)) / 864e5;
+      const vendas = nfs.filter((n) => n.venda === 'Sim' && (n.operacao === 'POA' || n.operacao === 'Florianópolis'));
+      const totalGeral = d3.sum(vendas, (n) => +n.valor_nf);
+      return ['POA', 'Florianópolis'].map((op) => {
+        const v = vendas.filter((n) => n.operacao === op);
+        const t = taxas.find((x) => x.tipo === 'Operação' && x.operacao === op);
+        const cr = comissoes.filter((c) => c.rep_operacao === op);
+        const taxa = +t.taxa_pct;
+        const fat = d3.sum(v, (n) => +n.valor_nf);
+        const acai = d3.sum(v, (n) => +n.valor_acai);
+        const litros = d3.sum(v, (n) => +n.litros);
+        const base = v.filter((n) => n.credito_antecipado !== 'Sim');
+        const baseVal = d3.sum(base, (n) => +n.valor_nf);
+        const recebido = d3.sum(v, (n) => +n.recebido);
+        const daOp = new Set(v.map((n) => n.nf));
+        const tit = titulos.filter((x) => daOp.has(x.nf));
+        const pagos = tit.filter((x) => x.pagamento && +x.valor_pago > 0);
+        const sv = d3.sum(tit, (x) => +x.valor), sp = d3.sum(pagos, (x) => +x.valor_pago);
+        const porCliente = d3.rollups(v, (g) => d3.sum(g, (n) => +n.valor_nf), (n) => n.rede).map((d) => d[1]).sort(d3.descending);
+        return {
+          operacao: op, representante: t.representante, faturamento: r(fat), pct_total: r((fat / totalGeral) * 100, 1), nfs: v.length, clientes: porCliente.length, lojas: new Set(v.map((n) => n.cliente)).size,
+          litros: r(litros), valor_acai: r(acai), pmr_litro: r(acai / litros), embalagem: r(fat - acai), taxa,
+          base_comissionavel: r(baseVal), coberta_credito: r(fat - baseVal),
+          comissao: r(d3.sum(cr, (c) => c.comissao)), comissao_entrega: r(d3.sum(cr.filter((c) => c.componente === 'entrega'), (c) => c.comissao)),
+          comissao_recebido: r(d3.sum(cr, (c) => c.comissao_recebido)), comissao_embalagem: r(d3.sum(cr, (c) => c.comissao_embalagem)),
+          repartida_valor: r(d3.sum(vendas.filter((n) => n.comissao_repartida === 'Sim'), (n) => +n.valor_nf)),
+          comissao_repartida_rep: r(d3.sum(cr.filter((c) => c.regra === 'cliente'), (c) => c.comissao)),
+          recebido: r(recebido), recebido_pct: r((recebido / fat) * 100, 1), recebido_fora: r(d3.sum(v, (n) => +n.recebido_fora)),
+          prazo_vencimento: sv ? r(d3.sum(tit, (x) => dias(x.vencimento, x.emissao) * x.valor) / sv, 1) : null,
+          prazo_pagamento: sp ? r(d3.sum(pagos, (x) => dias(x.pagamento, x.emissao) * x.valor_pago) / sp, 1) : null,
+          top4_pct: r((d3.sum(porCliente.slice(0, 4)) / fat) * 100, 1),
+          nfs_icms_zero: v.filter((n) => +n.icms === 0).length,
+        };
+      });
+    },
+  });
+
+  dash.calc('total', {
+    title: 'Total das duas operações',
+    description: 'Soma de POA e Florianópolis, e a comissão já paga registrada no Notion.',
+    inputs: ['resumo', 'notion_fin'],
+    fn: (resumo, notionFin) => [{
+      faturamento: Math.round(d3.sum(resumo, (o) => o.faturamento) * 100) / 100,
+      nfs: d3.sum(resumo, (o) => o.nfs),
+      comissao: Math.round(d3.sum(resumo, (o) => o.comissao) * 100) / 100,
+      comissao_ja_paga: d3.sum(notionFin.filter((m) => m.tipo === 'Comissão'), (m) => +m.valor),
+    }],
+  });
+
+  dash.calc('clientes', {
+    title: 'Faturamento por cliente',
+    description: 'Faturamento, participação e recebido de cada loja (cadastro no OMIE) na sua operação, com a rede a que ela pertence. Só NFs de venda autorizadas.',
+    inputs: ['nfs'],
+    fn: (nfs) => {
+      const out = [];
+      for (const op of ['POA', 'Florianópolis']) {
+        const v = nfs.filter((n) => n.operacao === op && n.venda === 'Sim');
+        const fat = d3.sum(v, (n) => +n.valor_nf);
+        d3.rollups(v, (g) => g, (n) => n.cliente).forEach(([cliente, g]) => {
+          const val = d3.sum(g, (n) => +n.valor_nf);
+          out.push({
+            operacao: op, cliente, rede: g[0].rede, cidade: g[0].cidade, faturamento: Math.round(val * 100) / 100,
+            pct: Math.round((val / fat) * 1000) / 10, nfs: g.length,
+            recebido: Math.round(d3.sum(g, (n) => +n.recebido) * 100) / 100,
+          });
+        });
+      }
+      return out.sort((a, b) => d3.ascending(a.operacao, b.operacao) || d3.descending(a.faturamento, b.faturamento));
+    },
+  });
+
+  dash.calc('redes', {
+    title: 'Faturamento por cliente, com as lojas da mesma rede somadas',
+    description: 'Faturamento, participação, recebido e número de lojas de cada cliente na sua operação, somando as lojas da mesma rede. Só NFs de venda autorizadas.',
+    inputs: ['nfs'],
+    fn: (nfs) => {
+      const out = [];
+      for (const op of ['POA', 'Florianópolis']) {
+        const v = nfs.filter((n) => n.operacao === op && n.venda === 'Sim');
+        const fat = d3.sum(v, (n) => +n.valor_nf);
+        d3.rollups(v, (g) => g, (n) => n.rede).forEach(([rede, g]) => {
+          const val = d3.sum(g, (n) => +n.valor_nf);
+          out.push({
+            operacao: op, rede, faturamento: Math.round(val * 100) / 100, pct: Math.round((val / fat) * 1000) / 10,
+            nfs: g.length, lojas: new Set(g.map((n) => n.cliente)).size, recebido: Math.round(d3.sum(g, (n) => +n.recebido) * 100) / 100,
+          });
+        });
+      }
+      return out.sort((a, b) => d3.ascending(a.operacao, b.operacao) || d3.descending(a.faturamento, b.faturamento));
+    },
+  });
+
+  dash.calc('mix', {
+    title: 'Mix de produtos',
+    description: 'Quantidade, faturamento, litros, PMR por unidade e por litro e margem no PMR de cada produto, por operação.',
+    inputs: ['itens', 'motor'],
+    fn: (itens, motor) => {
+      const r = (x, d = 2) => (x == null || !isFinite(x) ? null : Math.round(x * 10 ** d) / 10 ** d);
+      const out = [];
+      for (const op of ['POA', 'Florianópolis']) {
+        const v = itens.filter((i) => i.operacao === op && i.venda === 'Sim');
+        const fat = d3.sum(v, (i) => +i.valor), lit = d3.sum(v, (i) => +i.litros);
+        d3.rollups(v, (g) => g, (i) => i.sku).forEach(([sku, g]) => {
+          const qtd = d3.sum(g, (i) => +i.qtd), val = d3.sum(g, (i) => +i.valor), litros = d3.sum(g, (i) => +i.litros);
+          const m = motor.find((x) => x.operacao === op && x.sku === sku);
+          const pmr = val / qtd;
+          const margem = m ? (1 - m.comissao - m.impostos - m.log_interna - (m.custo_industria + m.log_kg * m.peso_kg) / pmr) * 100 : null;
+          out.push({
+            operacao: op, sku, produto: g[0].produto, qtd, valor: r(val), pct_valor: r((val / fat) * 100, 1),
+            litros: r(litros), pct_litros: litros ? r((litros / lit) * 100, 1) : null,
+            pmr_un: r(pmr), pmr_litro: litros ? r(val / litros) : null, margem_pmr: r(margem, 1),
+          });
+        });
+      }
+      return out.sort((a, b) => d3.ascending(a.operacao, b.operacao) || d3.descending(a.valor, b.valor));
+    },
+  });
+
+  dash.calc('conferencia', {
+    title: 'Conferência entre OMIE, NF e Notion',
+    description: 'Quantas NFs e quanto valor cai em cada ponto da conferência.',
+    inputs: ['nfs'],
+    fn: (nfs) => {
+      const s = (x) => x === 'Sim';
+      const ops = nfs.filter((n) => n.operacao === 'POA' || n.operacao === 'Florianópolis');
+      const grupos = {
+        nao_autorizadas: [ops.filter((n) => n.situacao !== 'Autorizada'), (n) => ' (' + n.situacao.toLowerCase() + ')'],
+        comissao_repartida: [ops.filter((n) => s(n.comissao_repartida) && s(n.venda)), (n) => ' (' + n.operacao + ')'],
+        recebido_fora: [ops.filter((n) => +n.recebido_fora > 0), (n) => (s(n.credito_antecipado) ? ' (crédito antecipado)' : ' (Notion)')],
+        categoria_divergente: [ops.filter((n) => s(n.categoria_divergente)), (n) => ' (categoria ' + n.categoria + ')'],
+        bonificacao: [ops.filter((n) => s(n.bonificacao_ou_remessa) && n.situacao === 'Autorizada'), (n) => ' (' + n.cfop + ')'],
+        sem_representante: [ops.filter((n) => s(n.sem_representante)), () => ''],
+      };
+      return Object.entries(grupos).map(([codigo, [g, extra]]) => ({
+        codigo, nfs: g.length, valor: Math.round(d3.sum(g, (n) => +n.valor_nf) * 100) / 100,
+        lista: g.map((n) => 'NF ' + n.nf + ' · ' + n.cliente + extra(n)).join('   '),
+      }));
+    },
+  });
+
+  dash.calc('abaixo_custo', {
+    title: 'Vendas com margem negativa',
+    description: 'Itens vendidos a um preço que, pelo motor da planilha, não cobre custo, LOG, comissão e impostos.',
+    inputs: ['itens', 'motor'],
+    fn: (itens, motor) => {
+      const out = [];
+      const v = itens.filter((i) => i.venda === 'Sim');
+      d3.rollups(v, (g) => g, (i) => i.operacao + '|' + i.cliente + '|' + i.sku + '|' + i.preco).forEach(([, g]) => {
+        const i = g[0];
+        const m = motor.find((x) => x.operacao === i.operacao && x.sku === i.sku);
+        if (!m) return;
+        const unit = i.preco * (1 - m.comissao - m.impostos - m.log_interna) - (m.custo_industria + m.log_kg * m.peso_kg);
+        if (unit >= 0) return;
+        const qtd = d3.sum(g, (x) => +x.qtd);
+        out.push({ operacao: i.operacao, cliente: i.cliente, sku: i.sku, produto: i.produto, preco: i.preco, qtd, contribuicao_un: Math.round(unit * 100) / 100, contribuicao: Math.round(unit * qtd * 100) / 100 });
+      });
+      return out.sort((a, b) => a.contribuicao - b.contribuicao);
+    },
+  });
+
+  dash.calc('abaixo_total', {
+    title: 'Total das vendas com margem negativa',
+    description: 'Unidades e contribuição somadas das vendas com margem negativa.',
+    inputs: ['abaixo_custo'],
+    fn: (abaixo) => [{ qtd: d3.sum(abaixo, (a) => a.qtd), contribuicao: Math.round(d3.sum(abaixo, (a) => a.contribuicao) * 100) / 100 }],
+  });
+
+  dash.calc('detalhe', {
+    title: 'Detalhe NF a NF',
+    description: 'Cada NF com a situação na SEFAZ, a comissão da venda (soma das partes de cada representante), o recebido e os alertas da conferência.',
+    inputs: ['nfs', 'comissoes'],
+    fn: (nfs, comissoes) => nfs.map((n) => {
+      const partes = comissoes.filter((c) => c.nf === n.nf);
+      const a = [];
+      if (n.situacao !== 'Autorizada') a.push(n.situacao.toLowerCase());
+      if (n.observacao_tiago) a.push(n.observacao_tiago);
+      if (n.credito_antecipado === 'Sim') a.push('comissão já paga sobre o crédito');
+      if (+n.recebido_fora > 0) a.push('recebido fora do OMIE');
+      if (n.comissao_repartida === 'Sim') a.push('comissão repartida: ' + partes.map((c) => c.representante + ' ' + c.taxa + '% de ' + c.componente).join(', '));
+      if (n.motivo_sefaz) a.push('SEFAZ: ' + n.motivo_sefaz);
+      if (n.categoria_divergente === 'Sim') a.push('categoria ' + n.categoria + ' no OMIE, praça ' + n.operacao + ' no Notion');
+      if (n.bonificacao_ou_remessa === 'Sim') a.push('bonificação, fora do faturamento');
+      if (n.sem_representante === 'Sim') a.push('sem representante no OMIE');
+      return {
+        nf: n.nf, emissao: n.emissao, operacao: n.operacao, rede: n.rede, cliente: n.cliente, cfop: n.cfop, situacao: n.situacao, venda: n.venda,
+        valor_nf: +n.valor_nf, comissao: Math.round(d3.sum(partes, (c) => c.comissao) * 100) / 100, recebido: +n.recebido, alerta: a.join('; '),
+      };
+    }),
+  });
+
+  // Abas
+  (function () {
+    const abrir = (id, link) => {
+      document.querySelectorAll('.b2b-page').forEach((p) => { p.hidden = p.id !== id; });
+      document.querySelectorAll('.b2b-tab').forEach((b) => {
+        const on = b.dataset.page === id;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+      });
+      if (link) dash.setLink(id);
+    };
+    const abas = Array.from(document.querySelectorAll('.b2b-tab'));
+    abas.forEach((b, i) => {
+      b.addEventListener('click', () => abrir(b.dataset.page, true));
+      b.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const prox = abas[(i + (e.key === 'ArrowRight' ? 1 : abas.length - 1)) % abas.length];
+        prox.focus(); abrir(prox.dataset.page, true);
+      });
+    });
+    const h = (location.hash || '').slice(1);
+    if (h === 'floripa' || h === 'operacao-poa') abrir(h, false);
+  })();
+
+  // Cores das legendas
+  document.querySelectorAll('.b2b-sw-c0').forEach((el) => { el.style.background = dash.colors[0]; });
+  document.querySelectorAll('.b2b-sw-c1').forEach((el) => { el.style.background = dash.colors[1]; });
+
+  // Filtro do detalhe
+  window.b2bFiltro = '';
+  window.b2bRede = '';
+  window.b2bModo = {};
+  document.querySelectorAll('[id^="agrupar-"]').forEach((sel) => {
+    sel.addEventListener('change', () => { window.b2bModo[sel.dataset.op] = sel.value; dash.draw('clientes'); });
+  });
+  document.querySelectorAll('#nf-filtro').forEach((sel) => {
+    sel.addEventListener('change', () => { window.b2bFiltro = sel.value; dash.draw('detalhe-linhas'); });
+  });
+
+  dash.draw('valor', (el) => {
+    const d = dash.data(el.dataset.source);
+    el.classList.toggle('dash-skeleton', d.status === 'loading');
+    if (d.status !== 'ok' || !Array.isArray(d.data)) { el.textContent = '—'; return; }
+    let row;
+    if (el.dataset.where) {
+      const conds = el.dataset.where.split('&').map((p) => p.split('=').map(decodeURIComponent));
+      row = d.data.find((r) => conds.every(([k, v]) => String(r[k]) === v));
+    } else row = d.data[+(el.dataset.row || 0)];
+    const v = row ? row[el.dataset.field] : null;
+    el.textContent = v == null || v === '' ? '—' : window.b2bFmt[el.dataset.fmt || 'text'](v);
+  });
+
+  dash.draw('piso', (el) => { el.textContent = window.b2bFmt.pct0(window.b2bPiso); });
+
+  function b2bTip(host) {
+    const tip = document.createElement('div');
+    tip.className = 'b2b-tip';
+    tip.hidden = true;
+    host.append(tip);
+    return {
+      show(target, title, lines) {
+        tip.replaceChildren();
+        const s = document.createElement('strong'); s.textContent = title; tip.append(s);
+        lines.forEach((t) => { const sp = document.createElement('span'); sp.textContent = t; tip.append(sp); });
+        tip.hidden = false;
+        const hr = host.getBoundingClientRect(), tr = target.getBoundingClientRect();
+        const left = Math.min(Math.max(0, tr.left - hr.left + 8), Math.max(0, host.clientWidth - tip.offsetWidth));
+        tip.style.left = left + 'px';
+        tip.style.top = (tr.bottom - hr.top + 4) + 'px';
+      },
+      hide() { tip.hidden = true; },
+    };
+  }
+
+  dash.draw('clientes', (el) => {
+    const op = el.dataset.op, modo = window.b2bModo[op] || 'rede';
+    const dr = dash.data('redes'), dc = dash.data('clientes');
+    const loading = dr.status === 'loading' || dc.status === 'loading';
+    el.classList.toggle('dash-skeleton', loading);
+    if (dr.status !== 'ok' || dc.status !== 'ok') { el.textContent = dr.status === 'error' || dc.status === 'error' ? 'Não carregou' : ''; return; }
+    const F = window.b2bFmt;
+    const lojas = dc.data.filter((r) => r.operacao === op);
+    const rows = modo === 'loja'
+      ? lojas.map((r) => ({ nome: r.cliente, sub: '', faturamento: r.faturamento, pct: r.pct, nfs: r.nfs, recebido: r.recebido, cidade: r.cidade, unidades: [] }))
+      : dr.data.filter((r) => r.operacao === op).map((r) => ({
+          nome: r.rede, sub: r.lojas > 1 ? ' · ' + r.lojas + ' lojas' : '', faturamento: r.faturamento, pct: r.pct, nfs: r.nfs, recebido: r.recebido, cidade: '',
+          unidades: r.lojas > 1 ? lojas.filter((l) => l.rede === r.rede) : [],
+        }));
+    const max = d3.max(rows, (r) => r.faturamento) || 1;
+    el.replaceChildren();
+    el.setAttribute('role', 'list');
+    el.setAttribute('aria-label', 'Faturamento por ' + (modo === 'loja' ? 'loja' : 'cliente') + ' em ' + op);
+    const tip = b2bTip(el);
+    rows.forEach((r) => {
+      const row = document.createElement('div');
+      row.className = 'b2b-bar';
+      row.tabIndex = 0;
+      row.setAttribute('role', 'listitem');
+      const name = document.createElement('span'); name.className = 'b2b-bar-name'; name.textContent = r.nome;
+      if (r.sub) { const sub = document.createElement('span'); sub.className = 'b2b-bar-sub'; sub.textContent = r.sub; name.append(sub); }
+      const track = document.createElement('span'); track.className = 'b2b-bar-track';
+      const fill = document.createElement('span'); fill.className = 'b2b-bar-fill';
+      fill.style.display = 'block';
+      fill.style.width = (r.faturamento / max) * 100 + '%';
+      fill.style.background = dash.colors[0];
+      track.append(fill);
+      const val = document.createElement('span'); val.className = 'b2b-bar-val';
+      const b = document.createElement('b'); b.textContent = F.brl0(r.faturamento);
+      val.append(b, document.createTextNode(' · ' + F.pct(r.pct)));
+      row.append(name, track, val);
+      const lines = [F.brl(r.faturamento) + ' · ' + F.pct(r.pct) + ' da operação', F.int(r.nfs) + (r.nfs === 1 ? ' NF' : ' NFs') + (r.cidade ? ' · ' + r.cidade : ''), 'Recebido: ' + F.brl(r.recebido)];
+      r.unidades.forEach((u) => lines.push(u.cliente + ': ' + F.brl(u.faturamento)));
+      const on = () => tip.show(row, r.nome, lines), off = () => tip.hide();
+      row.addEventListener('mouseenter', on); row.addEventListener('focus', on);
+      row.addEventListener('mouseleave', off); row.addEventListener('blur', off);
+      el.insertBefore(row, el.lastChild);
+    });
+  });
+
+  dash.draw('filtro-rede', (sel) => {
+    const d = dash.data('nfs');
+    const redes = d.status === 'ok' ? Array.from(new Set(d.data.filter((n) => n.operacao === 'POA' || n.operacao === 'Florianópolis').map((n) => n.rede))).sort((a, b) => a.localeCompare(b, 'pt-BR')) : [];
+    sel.replaceChildren(new Option('Todos', ''), ...redes.map((r) => new Option(r, r)));
+    sel.value = window.b2bRede || '';
+    sel.onchange = () => { window.b2bRede = sel.value; dash.draw('detalhe-linhas'); };
+  });
+
+  dash.draw('mix', (el) => {
+    const d = dash.data('mix');
+    el.classList.toggle('dash-skeleton', d.status === 'loading');
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Não carregou' : ''; return; }
+    const F = window.b2bFmt;
+    const rows = d.data.filter((r) => r.operacao === el.dataset.op);
+    el.replaceChildren();
+    el.setAttribute('role', 'list');
+    el.setAttribute('aria-label', 'Participação de cada produto no faturamento e nos litros em ' + el.dataset.op);
+    const tip = b2bTip(el);
+    rows.forEach((r) => {
+      const row = document.createElement('div'); row.className = 'b2b-mix-row'; row.tabIndex = 0; row.setAttribute('role', 'listitem');
+      const lab = document.createElement('span'); lab.textContent = window.b2bCurto[r.sku] || r.produto;
+      const bars = document.createElement('div'); bars.className = 'b2b-mix-bars';
+      [[r.pct_valor, dash.colors[0]], [r.pct_litros, dash.colors[1]]].forEach(([p, c]) => {
+        const line = document.createElement('div'); line.className = 'b2b-mix-line';
+        const track = document.createElement('span'); track.className = 'b2b-bar-track';
+        const fill = document.createElement('span'); fill.className = 'b2b-bar-fill';
+        fill.style.display = 'block'; fill.style.width = (p || 0) + '%'; fill.style.background = c;
+        track.append(fill);
+        const t = document.createElement('span'); t.textContent = p == null ? '—' : F.pct(p);
+        line.append(track, t); bars.append(line);
+      });
+      row.append(lab, bars);
+      const lines = [F.int(r.qtd) + ' un · ' + F.brl(r.valor), 'PMR ' + F.brl(r.pmr_un) + ' por unidade'];
+      if (r.pmr_litro != null) lines.push('PMR ' + F.brl(r.pmr_litro) + ' por litro · ' + F.int(r.litros) + ' litros');
+      const on = () => tip.show(row, r.produto, lines), off = () => tip.hide();
+      row.addEventListener('mouseenter', on); row.addEventListener('focus', on);
+      row.addEventListener('mouseleave', off); row.addEventListener('blur', off);
+      el.insertBefore(row, el.lastChild);
+    });
+  });
+
+  dash.draw('mix-linhas', (el) => {
+    const d = dash.data('mix');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const F = window.b2bFmt;
+    el.replaceChildren(...d.data.filter((r) => r.operacao === el.dataset.op).map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = encodeURIComponent(r.operacao) + ',' + encodeURIComponent(r.sku);
+      const cells = [[r.produto, 'l'], [F.int(r.qtd)], [F.brl(r.valor)], [F.brl(r.pmr_un)], [r.pmr_litro == null ? '—' : F.brl(r.pmr_litro)],
+        [r.margem_pmr == null ? '—' : F.pct(r.margem_pmr), r.margem_pmr == null ? '' : r.margem_pmr < window.b2bPiso ? 'neg' : 'ok']];
+      cells.forEach(([t, c]) => { const td = document.createElement('td'); td.textContent = t; if (c) td.className = c; tr.append(td); });
+      return tr;
+    }));
+  });
+
+  window.b2bPill = (td, texto, tom) => { const p = document.createElement('span'); p.className = 'b2b-pill ' + (tom || 'is-info'); p.textContent = texto; td.append(p); };
+  window.b2bTomStatus = { 'Confirmado': 'is-ok', 'Em dúvida': 'is-warn', 'A receber': 'is-warn', 'Previsto': 'is-info', 'Sem cobrança': 'is-info' };
+  window.b2bVendaTipos = ['Venda B2C', 'Recebido pelo Fred', 'Evento cobrado'];
+
+  window.b2bAberto = (tr, x) => {
+    const F = window.b2bFmt;
+    if (!x.aberto) return window.b2bTd(tr, '—');
+    if (x.vencido > 0) return window.b2bTd(tr, F.brl(x.aberto) + ' · ' + F.brl(x.vencido) + ' vencido', 'neg');
+    return window.b2bTd(tr, F.brl(x.aberto) + (x.prox_venc ? ' · vence ' + F.data(x.prox_venc) : ''));
+  };
+  window.b2bTd = (tr, t, c) => { const td = document.createElement('td'); td.textContent = t; if (c) td.className = c; tr.append(td); return td; };
+
+  dash.draw('flp-ultimas', (el) => {
+    const d = dash.data(el.dataset.src || 'floripa_vendas');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const F = window.b2bFmt, td = window.b2bTd;
+    const kSel = window.b2bPer[el.dataset.per] || 'tudo';
+    const noPer = window.b2bOp.dentro(kSel);
+    el.replaceChildren(...d.data.filter((x) => x.canal === el.dataset.canal && noPer(x)).slice(0, 5).map((x) => {
+      const tr = document.createElement('tr'); tr.dataset.key = x.pedido;
+      td(tr, F.data(x.data), 'l'); td(tr, x.cliente, 'l wrap-s'); td(tr, x.produtos, 'l wrap-s'); td(tr, F.brl(x.valor));
+      return tr;
+    }));
+  });
+
+  window.b2bPer = window.b2bPer || {};
+  window.b2bSetPer = (op, k) => {
+    window.b2bPer[op] = k;
+    document.querySelectorAll('[data-per="' + op + '"]').forEach((el) => {
+      if (el.dataset.draw === 'valor') el.dataset.where = 'chave=' + k;
+      if (el.tagName === 'SELECT') el.value = k;
+    });
+    ['valor', 'flp-donut', 'flp-var', 'flp-sku-tabela', 'flp-mes-chart', 'flp-clientes', 'flp-ultimas'].forEach((id) => dash.draw(id));
+  };
+  window.b2bPerRow = (el, d) => { const k = window.b2bPer[el.dataset.per] || 'tudo'; return d.data.find((r) => r.chave === k) || d.data.find((r) => r.chave === 'tudo'); };
+
+  dash.draw('flp-periodo', (sel) => {
+    const d = dash.data(sel.dataset.source), op = sel.dataset.per;
+    if (d.status !== 'ok') return;
+    const grupo = (tipo, rotulo) => { const g = document.createElement('optgroup'); g.label = rotulo; g.append(...d.data.filter((x) => x.tipo === tipo).map((x) => new Option(x.rotulo, x.chave))); return g; };
+    sel.replaceChildren(...d.data.filter((x) => x.tipo === 'tudo').map((x) => new Option(x.rotulo, x.chave)),
+      grupo('janela', 'Até ' + window.b2bFmt.data(window.b2bOp.hoje)), grupo('mes', 'Mês a mês'));
+    sel.value = window.b2bPer[op] || 'tudo';
+    sel.onchange = () => window.b2bSetPer(op, sel.value);
+  });
+
+  dash.draw('flp-var', (el) => {
+    const d = dash.data(el.dataset.source);
+    if (d.status !== 'ok') { el.textContent = ''; return; }
+    const x = window.b2bPerRow(el, d), F = window.b2bFmt;
+    el.className = 'flp-var';
+    if (x.chave === 'tudo') { el.textContent = x.periodo; return; }
+    const pre = x.tipo === 'janela' ? x.periodo + ' · ' : '';
+    if (x.ant_parcial) { el.textContent = pre + 'sem comparação: ' + x.ant_parcial; return; }
+    if (!x.ant_valor) { el.textContent = pre + 'sem venda em ' + x.ant_rotulo; return; }
+    el.classList.add(x.var_ant >= 0 ? 'up' : 'down');
+    el.textContent = pre + (x.var_ant >= 0 ? '▲ ' : '▼ ') + F.pct0(Math.abs(x.var_ant)) + ' vs ' + x.ant_rotulo + ' (' + F.brl0(x.ant_valor) + ')';
+  });
+
+  dash.draw('flp-donut', (el) => {
+    const d = dash.data(el.dataset.source);
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const x = window.b2bPerRow(el, d), F = window.b2bFmt, nb2c = el.dataset.b2c || 'B2C';
+    const ns = 'http://www.w3.org/2000/svg', R = 52, W = 16, C = 2 * Math.PI * R;
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 132 132'); svg.setAttribute('class', 'flp-donut'); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'B2B ' + F.pct0(x.pct_b2b || 0) + ' e ' + nb2c + ' ' + F.pct0(x.pct_b2c || 0) + ' do faturamento');
+    const pb = (x.pct_b2b || 0) / 100, pc = (x.pct_b2c || 0) / 100;
+    const seg = (frac, off, cor) => {
+      const c = document.createElementNS(ns, 'circle');
+      [['cx', 66], ['cy', 66], ['r', R], ['fill', 'none'], ['stroke', cor], ['stroke-width', W], ['transform', 'rotate(-90 66 66)']].forEach(([a, b]) => c.setAttribute(a, b));
+      const gap = frac > 0 && frac < 1 ? 2 : 0;
+      c.setAttribute('stroke-dasharray', Math.max(0, frac * C - gap) + ' ' + C); c.setAttribute('stroke-dashoffset', String(-off * C));
+      return c;
+    };
+    svg.append(seg(pb, 0, dash.colors[0]), seg(pc, pb, dash.colors[1]));
+    const txt = (t, y, cls) => { const e = document.createElementNS(ns, 'text'); e.setAttribute('x', 66); e.setAttribute('y', y); e.setAttribute('text-anchor', 'middle'); e.setAttribute('class', cls); e.textContent = t; return e; };
+    svg.append(txt(F.pct0(x.pct_b2b || 0), 68, 'flp-donut-n'), txt('B2B', 86, 'flp-donut-l'));
+    const leg = document.createElement('div'); leg.className = 'flp-leg';
+    const linha = (cor, nome, valor, pct, sub) => {
+      const r = document.createElement('div'); r.className = 'flp-leg-row';
+      const sw = document.createElement('i'); sw.className = 'b2b-sw'; sw.style.background = cor;
+      const n = document.createElement('span'); n.className = 'flp-leg-nome'; n.textContent = nome;
+      const v = document.createElement('b'); v.textContent = F.brl0(valor || 0);
+      const p = document.createElement('span'); p.className = 'flp-leg-pct'; p.textContent = F.pct0(pct || 0);
+      const sb = document.createElement('span'); sb.className = 'flp-leg-sub'; sb.textContent = sub;
+      r.append(sw, n, v, p, sb); return r;
+    };
+    leg.append(
+      linha(dash.colors[0], 'B2B', x.fat_b2b, x.pct_b2b, x.n_b2b + ' NFs · ticket ' + (x.ticket_b2b ? F.brl0(x.ticket_b2b) : '—')),
+      linha(dash.colors[1], nb2c, x.fat_b2c, x.pct_b2c, x.n_b2c + ' vendas · ticket ' + (x.ticket_b2c ? F.brl0(x.ticket_b2c) : '—')));
+    el.replaceChildren(svg, leg);
+  });
+
+  dash.draw('flp-sku-tabela', (el) => {
+    const d = dash.data(el.dataset.src);
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const k = window.b2bPer[el.dataset.per] || 'tudo', F = window.b2bFmt, td = window.b2bTd;
+    const rows = d.data.filter((x) => x.chave === k);
+    const max = d3.max(rows, (x) => x.pct_fat) || 1;
+    el.replaceChildren(...rows.map((x) => {
+      const tr = document.createElement('tr'); tr.dataset.key = x.sku; if (!x.litros) tr.className = 'is-off';
+      const c = td(tr, '', 'l'); const nm = document.createElement('b'); nm.textContent = x.tam; c.append(nm);
+      if (x.top === 'Sim') { const ch = document.createElement('span'); ch.className = 'b2b-chip flp-top-chip'; ch.textContent = 'mais pedido'; c.append(' ', ch); }
+      const m = td(tr, '', 'l flp-mix-cell'); const tk = document.createElement('span'); tk.className = 'flp-mix-track';
+      const fl = document.createElement('span'); fl.className = 'flp-mix-fill'; fl.style.width = (x.pct_fat / max) * 100 + '%'; fl.style.background = dash.colors[0]; tk.append(fl);
+      const pc = document.createElement('span'); pc.className = 'flp-mix-pct'; pc.textContent = F.pct(x.pct_fat); m.append(tk, pc);
+      td(tr, F.brl(x.faturamento)); td(tr, x.litros ? F.num1(x.litros) : '—'); td(tr, F.int(x.pedidos));
+      td(tr, x.preco_b2b ? F.brl(x.preco_b2b) : '—'); td(tr, x.preco_b2c ? F.brl(x.preco_b2c) : '—'); td(tr, x.pmr_litro ? F.brl(x.pmr_litro) : '—');
+      return tr;
+    }));
+  });
+
+  dash.draw('flp-split', (el) => {
+    const d = dash.data(el.dataset.source || 'floripa_resumo');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const x = d.data[0], F = window.b2bFmt;
+    const seg = (pct, cor) => { const s = document.createElement('span'); s.style.width = pct + '%'; s.style.background = cor; return s; };
+    el.setAttribute('aria-label', 'B2B ' + F.pct0(x.pct_b2b) + ' e B2C ' + F.pct0(x.pct_b2c) + ' do faturamento');
+    el.replaceChildren(seg(x.pct_b2b, dash.colors[0]), seg(x.pct_b2c, dash.colors[1]));
+  });
+
+  dash.draw('flp-mes-chart', (el) => {
+    const d = dash.data(el.dataset.source || 'floripa_mes');
+    el.classList.toggle('dash-skeleton', d.status === 'loading');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const F = window.b2bFmt, max = d3.max(d.data, (x) => x.total) || 1;
+    const host = el.parentElement; host.style.position = 'relative';
+    host.querySelectorAll(':scope > .b2b-tip, :scope > .flp-col-lab').forEach((n) => n.remove());
+    const tip = b2bTip(host);
+    el.setAttribute('role', 'list'); el.setAttribute('aria-label', 'Faturamento por mês');
+    // muitos meses: valor só no maior mês, no selecionado e no último; rótulo de mês em meses alternados, contando do último
+    const muitos = d.data.length > 12, n = d.data.length, maior = d3.maxIndex(d.data, (x) => x.total);
+    el.replaceChildren(...d.data.map((x, i) => {
+      const col = document.createElement('div'); col.className = 'flp-col'; col.tabIndex = 0; col.setAttribute('role', 'listitem');
+      const kSel = window.b2bPer[el.dataset.per] || 'tudo';
+      const pSel = window.b2bOp.intervalo(kSel);
+      if (pSel && (x.mes + '-31' < pSel.ini || x.mes + '-01' > pSel.fim)) col.classList.add('is-dim');
+      if (kSel === x.mes) col.classList.add('is-sel');
+      if (x.total && el.dataset.per) { col.style.cursor = 'pointer'; col.addEventListener('click', () => window.b2bSetPer(el.dataset.per, kSel === x.mes ? 'tudo' : x.mes)); }
+      const val = document.createElement('div'); val.className = 'flp-col-val';
+      val.textContent = !x.total ? '—' : d.data.length > 6 ? F.num1(x.total / 1000) + ' mil' : F.brl0(x.total);
+      if (muitos && i !== maior && i !== n - 1 && kSel !== x.mes) val.style.visibility = 'hidden';
+      const st = document.createElement('div'); st.className = 'flp-stack';
+      const alto = 190;
+      [[x.b2b, dash.colors[0]], [x.b2c, dash.colors[1]]].forEach(([v, cor]) => {
+        if (!v) return; const s = document.createElement('span'); s.style.height = Math.max(2, (v / max) * alto) + 'px'; s.style.background = cor; st.append(s);
+      });
+      col.append(val, st);
+      const nb2c = el.dataset.b2c || 'B2C';
+      const lines = ['B2B: ' + F.brl(x.b2b), nb2c + ': ' + F.brl(x.b2c), x.pedidos + ' pedidos'];
+      const on = () => tip.show(col, x.rotulo + ' · ' + F.brl(x.total), lines), off = () => tip.hide();
+      col.addEventListener('mouseenter', on); col.addEventListener('focus', on); col.addEventListener('mouseleave', off); col.addEventListener('blur', off);
+      return col;
+    }));
+    const lab = document.createElement('div'); lab.className = 'flp-col-lab';
+    d.data.forEach((x, i) => { const s = document.createElement('span'); s.textContent = muitos && (n - 1 - i) % 2 ? '' : x.rotulo; lab.append(s); });
+    el.after(lab);
+  });
+
+  dash.draw('flp-clientes', (el) => {
+    const d = dash.data(el.dataset.source || 'floripa_clientes');
+    el.classList.toggle('dash-skeleton', d.status === 'loading');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const kSel = window.b2bPer[el.dataset.per] || 'tudo';
+    const linhas = d.data.filter((x) => x.chave === undefined || x.chave === kSel);
+    const F = window.b2bFmt, max = d3.max(linhas, (x) => x.faturamento) || 1;
+    el.replaceChildren(); el.setAttribute('role', 'list'); el.setAttribute('aria-label', 'Faturamento por cliente');
+    const tip = b2bTip(el);
+    linhas.forEach((x) => {
+      const row = document.createElement('div'); row.className = 'b2b-bar'; row.tabIndex = 0; row.setAttribute('role', 'listitem');
+      const name = document.createElement('span'); name.className = 'b2b-bar-name'; name.textContent = x.nome;
+      const track = document.createElement('span'); track.className = 'b2b-bar-track';
+      const fill = document.createElement('span'); fill.className = 'b2b-bar-fill'; fill.style.display = 'block';
+      fill.style.width = (x.faturamento / max) * 100 + '%'; fill.style.background = x.canal === 'B2B' ? dash.colors[0] : dash.colors[1];
+      track.append(fill);
+      const val = document.createElement('span'); val.className = 'b2b-bar-val';
+      const b = document.createElement('b'); b.textContent = F.brl0(x.faturamento); val.append(b, document.createTextNode(' · ' + F.pct0(x.pct)));
+      row.append(name, track, val);
+      const lines = [F.brl(x.faturamento) + ' · ' + F.pct(x.pct) + ' do total', x.pedidos + ' pedidos · última compra ' + F.data(x.ultima)];
+      const det = x.detalhe ? String(x.detalhe).split(' | ') : [];
+      det.slice(0, 8).forEach((t) => lines.push(t));
+      if (det.length > 8) lines.push('e mais ' + (det.length - 8));
+      const on = () => tip.show(row, x.nome, lines), off = () => tip.hide();
+      row.addEventListener('mouseenter', on); row.addEventListener('focus', on); row.addEventListener('mouseleave', off); row.addEventListener('blur', off);
+      el.insertBefore(row, el.lastChild);
+    });
+  });
+
+  dash.draw('flp-sku-chart', (el) => {
+    const d = dash.data(el.dataset.source || 'floripa_sku');
+    el.classList.toggle('dash-skeleton', d.status === 'loading');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const F = window.b2bFmt;
+    const fb = (x) => (x.preco_b2b || 0) * x.qtd_b2b, fc = (x) => x.faturamento - fb(x);
+    const max = d3.max(d.data, (x) => x.faturamento) || 1;
+    el.replaceChildren(); el.setAttribute('role', 'list'); el.setAttribute('aria-label', 'Faturamento por SKU, B2B e B2C');
+    const tip = b2bTip(el);
+    d.data.forEach((x) => {
+      const row = document.createElement('div'); row.className = 'b2b-bar'; row.tabIndex = 0; row.setAttribute('role', 'listitem');
+      const name = document.createElement('span'); name.className = 'b2b-bar-name'; name.textContent = x.tam;
+      const track = document.createElement('span'); track.className = 'b2b-bar-track';
+      [[fb(x), dash.colors[0]], [fc(x), dash.colors[1]]].forEach(([v, cor]) => {
+        if (v <= 0) return; const s = document.createElement('span'); s.style.width = (v / max) * 100 + '%'; s.style.background = cor; track.append(s);
+      });
+      const val = document.createElement('span'); val.className = 'b2b-bar-val';
+      const b = document.createElement('b'); b.textContent = F.brl0(x.faturamento);
+      val.append(b, document.createTextNode(' · ' + F.num1(x.litros) + ' L · ' + x.pedidos + ' pedidos'));
+      row.append(name, track, val);
+      const lines = ['B2B: ' + F.int(x.qtd_b2b) + ' un' + (x.preco_b2b ? ' a ' + F.brl(x.preco_b2b) + ' em média' : ''),
+        'B2C: ' + F.int(x.qtd_b2c) + ' un' + (x.preco_b2c ? ' a ' + F.brl(x.preco_b2c) + ' em média' : ''), F.brl(x.pmr_litro) + ' por litro'];
+      const on = () => tip.show(row, x.tam + ' · ' + F.brl(x.faturamento), lines), off = () => tip.hide();
+      row.addEventListener('mouseenter', on); row.addEventListener('focus', on); row.addEventListener('mouseleave', off); row.addEventListener('blur', off);
+      el.insertBefore(row, el.lastChild);
+    });
+  });
+
+  dash.draw('flp-sku-linhas', (el) => {
+    const d = dash.data(el.dataset.src || 'floripa_sku');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const F = window.b2bFmt, td = window.b2bTd, n = (v, f) => (v == null || v === 0 ? '—' : f(v));
+    el.replaceChildren(...d.data.map((x) => {
+      const tr = document.createElement('tr'); tr.dataset.key = x.sku;
+      td(tr, x.tam, 'l'); td(tr, F.int(x.pedidos)); td(tr, n(x.qtd_b2b, F.int)); td(tr, n(x.qtd_b2c, F.int)); td(tr, F.num1(x.litros));
+      td(tr, F.brl(x.faturamento)); td(tr, n(x.preco_b2b, F.brl)); td(tr, n(x.preco_b2c, F.brl)); td(tr, F.brl(x.pmr_litro));
+      return tr;
+    }));
+  });
+
+  dash.draw('flp-mes-linhas', (el) => {
+    const d = dash.data(el.dataset.src || 'floripa_mes');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const F = window.b2bFmt, td = window.b2bTd;
+    const trs = d.data.map((x) => {
+      const tr = document.createElement('tr'); tr.dataset.key = x.mes;
+      td(tr, x.rotulo, 'l'); td(tr, F.int(x.pedidos)); td(tr, x.b2b ? F.brl(x.b2b) : '—'); td(tr, x.b2c ? F.brl(x.b2c) : '—'); td(tr, F.brl(x.total));
+      return tr;
+    });
+    const tot = document.createElement('tr'); tot.className = 'is-sum';
+    td(tot, 'Total', 'l'); td(tot, F.int(d3.sum(d.data, (x) => x.pedidos))); td(tot, F.brl(d3.sum(d.data, (x) => x.b2b))); td(tot, F.brl(d3.sum(d.data, (x) => x.b2c))); td(tot, F.brl(d3.sum(d.data, (x) => x.total)));
+    el.replaceChildren(...trs, tot);
+  });
+
+  dash.draw('trigo-b2b-linhas', (el) => {
+    const d = dash.data('trigo_b2b');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const F = window.b2bFmt, td = window.b2bTd;
+    const trs = d.data.map((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = r.cliente;
+      td(tr, r.cliente, 'l wrap-s'); td(tr, F.int(r.nfs)); td(tr, F.brl(r.faturado)); td(tr, F.brl(r.recebido)); window.b2bAberto(tr, r);
+      td(tr, r.regra, 'l wrap-s'); td(tr, F.brl(r.comissao));
+      return tr;
+    });
+    const tot = document.createElement('tr'); tot.className = 'is-sum';
+    td(tot, 'Total', 'l'); td(tot, F.int(d3.sum(d.data, (r) => r.nfs))); td(tot, F.brl(d3.sum(d.data, (r) => r.faturado))); td(tot, F.brl(d3.sum(d.data, (r) => r.recebido)));
+    window.b2bAberto(tot, { aberto: d3.sum(d.data, (r) => r.aberto), vencido: d3.sum(d.data, (r) => r.vencido), prox_venc: d3.min(d.data, (r) => r.prox_venc) });
+    td(tot, ''); td(tot, F.brl(d3.sum(d.data, (r) => r.comissao)));
+    el.replaceChildren(...trs, tot);
+  });
+
+  dash.draw('trigo-b2c-linhas', (el) => {
+    const d = dash.data('trigo_b2c');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const F = window.b2bFmt, td = window.b2bTd;
+    const trs = [];
+    d3.groups(d.data, (r) => r.data.slice(0, 7)).forEach(([mes, g]) => {
+      g.forEach((r) => {
+        const tr = document.createElement('tr'); tr.dataset.key = r.pedido + ' ' + r.data;
+        td(tr, r.canal, 'l'); td(tr, r.pedido, 'l'); td(tr, F.data(r.data), 'l'); td(tr, r.cliente, 'l wrap-s'); td(tr, r.cidade, 'l'); td(tr, F.brl(r.produtos)); td(tr, r.frete ? F.brl(r.frete) : '—'); td(tr, F.brl(r.comissao));
+        trs.push(tr);
+      });
+      const sub = document.createElement('tr'); sub.className = 'is-sub';
+      td(sub, 'Subtotal ' + window.b2bOp.rot(mes), 'l'); td(sub, ''); td(sub, ''); td(sub, g.length + (g.length > 1 ? ' vendas' : ' venda'), 'l'); td(sub, '');
+      td(sub, F.brl(d3.sum(g, (r) => r.produtos))); td(sub, F.brl(d3.sum(g, (r) => r.frete))); td(sub, F.brl(d3.sum(g, (r) => r.comissao)));
+      trs.push(sub);
+    });
+    const tot = document.createElement('tr'); tot.className = 'is-sum';
+    td(tot, 'Total', 'l'); td(tot, ''); td(tot, ''); td(tot, d.data.length + ' vendas', 'l'); td(tot, '');
+    td(tot, F.brl(d3.sum(d.data, (r) => r.produtos))); td(tot, F.brl(d3.sum(d.data, (r) => r.frete))); td(tot, F.brl(d3.sum(d.data, (r) => r.comissao)));
+    el.replaceChildren(...trs, tot);
+  });
+
+  dash.draw('trigo-acerto-linhas', (el) => {
+    const d = dash.data('trigo_acerto');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const F = window.b2bFmt, td = window.b2bTd, x = d.data[0];
+    const linha = (cls, rotulo, sub, valor, sinal) => {
+      const tr = document.createElement('tr'); if (cls) tr.className = cls;
+      td(tr, rotulo, 'l'); td(tr, sub || '', 'l sub'); td(tr, valor == null ? '' : (sinal || '') + F.brl(valor)); return tr;
+    };
+    el.replaceChildren(
+      linha('is-grupo', 'Comissões do Trigo'),
+      linha('', 'Vendas B2B de POA', '10% de ' + F.brl(x.fat_op), x.com_op),
+      linha('', 'Eat Kitchen Jurerê', '5% de ' + F.brl(x.fat_rep) + ' (comissão repartida com o Fred)', x.com_rep),
+      linha('', 'Shopify de POA', '10% de ' + F.brl(x.fat_shop) + ' em produtos, sem frete (' + x.n_shop + ' pedidos entregues no RS ou retirados)', x.com_shop),
+      linha('', 'Pix direto', '10% de ' + F.brl(x.fat_pix) + ' (' + x.n_pix + ' vendas de POA no Mercado Pago, fora do Shopify)', x.com_pix),
+      linha('', 'Eventos', '10% de ' + F.brl(x.fat_ev) + ' (' + x.n_ev + ' dias de evento)', x.com_ev),
+      linha('is-sum', 'Total de comissões', '', x.total),
+      linha('', 'Já pago desde jul/2025', 'nada pago (Tiago, 27/11)', x.pago, '− '),
+      linha('is-saldo', 'Saldo: a Maçaix deve ao Trigo', F.brl(x.total) + ' − ' + F.brl(x.pago), x.saldo),
+    );
+  });
+
+  dash.draw('abertos-linhas', (el) => {
+    const d = dash.data('abertos');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const F = window.b2bFmt, td = window.b2bTd, ops = (el.dataset.ops || '').split(',');
+    const rows = d.data.filter((a) => ops.includes(a.operacao) || (el.dataset.nfs || '').split(',').includes(a.nf));
+    const trs = rows.map((a) => {
+      const tr = document.createElement('tr'); tr.dataset.key = a.nf; if (a.vencido > 0) tr.className = 'is-alert';
+      td(tr, a.nf, 'l'); td(tr, F.data(a.emissao), 'l'); td(tr, a.cliente, 'l wrap-s'); td(tr, F.brl(a.valor_nf)); td(tr, F.brl(a.aberto));
+      td(tr, a.parcelas, 'l wrap-s'); td(tr, a.vencido > 0 ? F.brl(a.vencido) + ' vencido' : 'a vencer', a.vencido > 0 ? 'l neg' : 'l');
+      return tr;
+    });
+    const tot = document.createElement('tr'); tot.className = 'is-sum';
+    const v = d3.sum(rows, (a) => a.vencido);
+    td(tot, 'Total', 'l'); td(tot, ''); td(tot, rows.length + ' NFs', 'l'); td(tot, ''); td(tot, F.brl(d3.sum(rows, (a) => a.aberto))); td(tot, '');
+    td(tot, v > 0 ? F.brl(v) + ' vencido' : 'nada vencido', v > 0 ? 'l neg' : 'l');
+    el.replaceChildren(...trs, tot);
+  });
+
+  dash.draw('floripa-vendas-linhas', (el) => {
+    const d = dash.data('b2c_floripa');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const F = window.b2bFmt, td = window.b2bTd;
+    const rows = d.data.filter((l) => l.tipo === 'Venda B2C' && l.base_comissao != null)
+      .sort((a, b) => d3.ascending(a.mp_data || a.informado_em, b.mp_data || b.informado_em));
+    const trs = rows.map((l) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = String(l.n);
+      td(tr, F.data(l.informado_em), 'l'); td(tr, l.mp_data ? F.data(l.mp_data) : '—', 'l'); td(tr, l.cliente, 'l wrap-s'); td(tr, l.produtos, 'l');
+      td(tr, F.brl(l.base_comissao)); td(tr, l.mp_data ? 'Mercado Pago · ' + l.pagador.replace(/^Pix recebido /, '') : 'Com o Fred (dentro dos R$ 712)', 'l wrap-s');
+      td(tr, F.brl(l.comissao)); td(tr, l.obs_curta || '', 'l wrap-s');
+      return tr;
+    });
+    const tot = document.createElement('tr'); tot.className = 'is-sum';
+    td(tot, 'Total', 'l'); td(tot, ''); td(tot, rows.length + ' vendas', 'l'); td(tot, '');
+    td(tot, F.brl(d3.sum(rows, (l) => +l.base_comissao))); td(tot, ''); td(tot, F.brl(d3.sum(rows, (l) => +l.comissao))); td(tot, '');
+    el.replaceChildren(...trs, tot);
+  });
+
+  dash.draw('fred-b2b-linhas', (el) => {
+    const d = dash.data('fred_b2b');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const F = window.b2bFmt, td = window.b2bTd;
+    const trs = d.data.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = r.cliente;
+      if (r.situacao !== 'A pagar') tr.className = 'is-paid';
+      td(tr, r.cliente, 'l'); td(tr, r.nfs, 'l wrap-s'); td(tr, F.brl(r.faturado)); td(tr, F.brl(r.recebido)); window.b2bAberto(tr, r);
+      td(tr, r.regra, 'l wrap-s'); td(tr, F.brl(r.comissao)); td(tr, r.entrega ? F.brl(r.entrega) : '—'); td(tr, F.brl(r.total)); td(tr, r.situacao, 'l');
+      return tr;
+    });
+    const ap = d.data.filter((r) => r.situacao === 'A pagar');
+    const tot = document.createElement('tr'); tot.className = 'is-sum';
+    td(tot, 'Total a pagar', 'l'); td(tot, ''); td(tot, F.brl(d3.sum(ap, (r) => r.faturado))); td(tot, F.brl(d3.sum(ap, (r) => r.recebido))); td(tot, F.brl(d3.sum(ap, (r) => r.aberto))); td(tot, '');
+    td(tot, F.brl(d3.sum(ap, (r) => r.comissao))); td(tot, F.brl(d3.sum(ap, (r) => r.entrega))); td(tot, F.brl(d3.sum(ap, (r) => r.total))); td(tot, '');
+    el.replaceChildren(...trs, tot);
+  });
+
+  dash.draw('fred-acerto-linhas', (el) => {
+    const d = dash.data('b2c_resumo');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const F = window.b2bFmt, td = window.b2bTd, x = d.data[0];
+    const linha = (cls, rotulo, sub, valor, sinal) => {
+      const tr = document.createElement('tr'); if (cls) tr.className = cls;
+      td(tr, rotulo, 'l'); td(tr, sub || '', 'l sub'); td(tr, valor == null ? '' : (sinal || '') + F.brl(valor)); return tr;
+    };
+    el.replaceChildren(
+      linha('is-grupo', 'Comissões do Fred'),
+      linha('', 'Vendas B2B: comissão', 'Eat Kitchen 5% e Jump 20%', x.b2b_comissao),
+      linha('', 'Vendas B2B: entrega (frete)', 'Eat Kitchen 10%; inclui ' + F.brl(x.acordo_frete) + ' do acordo das caixas a R$ 160', x.b2b_entrega),
+      linha('', 'Vendas B2C', '20% de ' + F.brl(x.b2c_vendas_valor) + ' (' + x.vendas + ' vendas)', x.comissao),
+      linha('is-sum', 'Total de comissões', '', x.comissao_total),
+      linha('is-grupo', 'Dinheiro da Maçaix com o Fred'),
+      linha('', 'Pix pessoal do Fred', 'vendas B2C antigas; valor fechado', x.pix_fred),
+      linha('', 'Casamento da Bea', 'parte da Maçaix (resumo de 08/11)', x.evento_macaix),
+      linha('is-sum', 'Total com o Fred', '', x.com_fred),
+      linha('is-saldo', 'Saldo: ' + x.saldo_quem, F.brl(x.com_fred) + ' − ' + F.brl(x.comissao_total), x.saldo_abs),
+    );
+  });
+
+  dash.draw('floripa-duvidas-linhas', (el) => {
+    const d = dash.data('duvidas_floripa');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    if (!d.data.length) {
+      const tr = document.createElement('tr'), td = document.createElement('td');
+      td.colSpan = 9; td.className = 'b2b-note'; td.style.textAlign = 'left';
+      td.textContent = 'Nada em dúvida. Os Pix do Mercado Pago sem venda no grupo eram de POA (4 Pix) e saíram desta conta.';
+      tr.appendChild(td); el.replaceChildren(tr); return;
+    }
+    const F = window.b2bFmt;
+    const faixa = (a, b, sinal) => {
+      const f = (v) => (sinal && v > 0 ? '+' : '') + F.brl(v);
+      if (a == null && b == null) return '—';
+      if (a == null || b == null) return 'a definir';
+      if (Math.abs(a - b) < 0.005) return f(a);
+      if (Math.abs(a) < 0.005) return 'até ' + f(b);
+      if (Math.abs(b) < 0.005) return 'até ' + f(a);
+      return f(a) + ' a ' + f(b);
+    };
+    el.replaceChildren(...d.data.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = String(r.n);
+      const cel = (t, c) => { const td = document.createElement('td'); td.textContent = t; if (c) td.className = c; tr.append(td); return td; };
+      const temEsp = r.esperado_min != null, temRec = r.recebido != null;
+      cel(String(r.n)); cel(r.item, 'l wrap-s'); cel(r.no_grupo, 'l'); cel(temRec ? F.brl(r.recebido) : '—');
+      cel(r.falta, 'l wrap-s'); cel(r.quem, 'l');
+      const ef = r.efeito_txt || (r.efeito_min === 0 && r.efeito_max === 0 ? '—' : faixa(Math.min(r.efeito_min, r.efeito_max), Math.max(r.efeito_min, r.efeito_max), true));
+      cel(ef, ef.includes('−') ? 'neg' : '');
+      cel([r.recebido_onde, r.obs].filter(Boolean).join(' · '), 'l wrap-s');
+      return tr;
+    }));
+  });
+
+  dash.draw('mp-fora-linhas', (el) => {
+    const d = dash.data('mp_fora_grupo');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const F = window.b2bFmt;
+    const tom = { 'Em dúvida': 'is-warn', 'Shopify (POA)': 'is-info', 'Já está no B2B': 'is-ok', 'Não é venda': 'is-info' };
+    el.replaceChildren(...d.data.filter((r) => (el.dataset.destino ? r.destino === el.dataset.destino : r.destino !== 'Shopify (POA)')).map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = String(r.mp_id);
+      if (r.destino === 'Em dúvida') tr.className = 'is-alert';
+      const cel = (t, c) => { const td = document.createElement('td'); td.textContent = t; if (c) td.className = c; tr.append(td); return td; };
+      window.b2bPill(cel('', 'l'), r.destino, tom[r.destino]);
+      cel(F.data(r.data), 'l'); cel(F.brl(r.bruto)); cel(r.taxa ? F.brl(r.taxa) : '—'); cel(F.brl(r.recebido)); cel(r.canal, 'l wrap-s'); cel(r.comprador, 'l wrap-s'); cel(r.observacao, 'l wrap-s');
+      return tr;
+    }));
+  });
+
+  dash.draw('comissao-floripa-linhas', (el) => {
+    const d = dash.data('comissao_floripa');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const F = window.b2bFmt;
+    el.replaceChildren(...d.data.map((r) => {
+      const tr = document.createElement('tr');
+      [[r.cliente, 'l'], [r.vendas, 'l wrap-s'], [r.base == null ? '—' : F.brl(r.base)], [r.regra, 'l wrap-s'], [F.brl(r.comissao)], [r.entrega ? F.brl(r.entrega) : '—'], [F.brl(r.total)]]
+        .forEach(([t, c]) => { const td = document.createElement('td'); td.textContent = t; if (c) td.className = c; tr.append(td); });
+      const td = document.createElement('td'); td.className = 'l';
+      const pill = document.createElement('span'); pill.className = 'b2b-pill ' + (r.situacao === 'A pagar' ? 'is-warn' : 'is-ok'); pill.textContent = r.situacao;
+      td.append(pill); tr.append(td);
+      return tr;
+    }));
+  });
+
+  dash.draw('abaixo', (el) => {
+    const d = dash.data('abaixo_custo');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const F = window.b2bFmt;
+    el.replaceChildren(...d.data.map((r) => {
+      const li = document.createElement('li');
+      li.textContent = r.cliente + ' (' + r.operacao + '): ' + F.int(r.qtd) + ' × ' + (window.b2bCurto[r.sku] || r.produto) + ' a ' + F.brl(r.preco) + ', ' + F.brl(r.contribuicao_un) + ' por unidade';
+      return li;
+    }));
+  });
+
+  dash.draw('detalhe-linhas', (el) => {
+    const d = dash.data('detalhe');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const F = window.b2bFmt, f = window.b2bFiltro || '';
+    const fr = window.b2bRede || '';
+    const rows = d.data.filter((r) => (f === '' ? true : f === 'alerta' ? r.alerta !== '' : r.operacao === f) && (fr === '' || r.rede === fr));
+    el.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      if (r.situacao !== 'Autorizada' || r.venda !== 'Sim') tr.className = 'is-off';
+      else if (r.alerta) tr.className = 'is-alert';
+      [[r.nf, 'l'], [F.data(r.emissao), 'l'], [r.operacao, 'l'], [r.rede, 'l'], [r.cliente, 'l'], [r.cfop, 'l'], [r.situacao, 'l'], [F.brl(r.valor_nf)], [F.brl(r.comissao)], [F.brl(r.recebido)], [r.alerta || '', 'l wrap']]
+        .forEach(([t, c]) => { const td = document.createElement('td'); td.textContent = t; if (c) td.className = c; tr.append(td); });
+      return tr;
+    }));
+  });
+</script>
