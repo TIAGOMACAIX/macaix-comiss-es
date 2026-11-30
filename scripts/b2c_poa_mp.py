@@ -1,13 +1,13 @@
 """Vendas B2C de POA recebidas no Mercado Pago fora do Shopify (Pix direto e eventos), de 26/11/2025 a 25/11/2026.
 Decisões do Tiago em 27/11/2026 (registro no Notion › Decisões):
-- Pix de POA confirmados (mp_fora_grupo) entram com o bruto do e-mail do Mercado Pago.
+- Pix de POA confirmados (dados/tabelas/mp_fora_grupo.json) entram com o bruto do e-mail do Mercado Pago.
 - Pix direto sem pedido no Shopify: entra todo pagador com pista (cliente do Shopify em POA, cadastro no Shopify, valor igual
   a total de carrinho); os sem pista são "outras coisas" e ficam fora, salvo os aprovados um a um pelo Tiago.
 - Dias de evento entram inteiros, um registro por dia.
 - A comissão do Trigo está em aberto desde jul/2025; este extrato cobre só de 26/11/2025 em diante.
 Valor da venda: Pix = valor recebido (Pix na chave não tem tarifa). Cartão nos eventos: valor recebido; o bruto não está no
 extrato nem no Gmail.
-Entrada: saida/conciliacao.json, saida/mp_fora_grupo.json e dados/tabelas/b2c_poa_mp.json (pagadores com pista, fora e
+Entrada: saida/conciliacao.json, dados/tabelas/mp_fora_grupo.json e dados/tabelas/b2c_poa_mp.json (pagadores com pista, fora e
 aprovados; dias de evento; tem nomes, por isso fica fora do git).
 Saída: saida/b2c_poa_mp.json."""
 import json, re
@@ -15,7 +15,7 @@ from collections import defaultdict, Counter
 from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 conc = json.load(open(RAIZ / "saida/conciliacao.json"))["entradas"]
-fora = {r["mp_id"]: r for r in json.load(open(RAIZ / "saida/mp_fora_grupo.json"))["rows"]}
+fora = json.load(open(RAIZ / "dados/tabelas/mp_fora_grupo.json", encoding="utf-8"))   # ID → destino, bruto, comprador, observação
 T = json.load(open(RAIZ / "dados/tabelas/b2c_poa_mp.json", encoding="utf-8"))
 PISTA, FORA, APROVADO, EVENTOS = T["pista"], set(T["fora"]), T["sem_pista_aprovado"], T["eventos"]
 nome = lambda s: re.sub(r"^(Transferência Pix recebida|Pix recebido)\s*", "", s).strip().upper()

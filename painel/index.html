@@ -200,7 +200,7 @@
     <p class="b2b-eyebrow">Açaí Foodtech · B2B nacional · OMIE e Notion</p>
     <h1 class="b2b-title">B2B Nacional 2026</h1>
     <p class="b2b-lead">POA e Florianópolis faturaram <b data-draw="valor" data-source="total" data-field="faturamento" data-row="0" data-fmt="brl">—</b> em <b data-draw="valor" data-source="total" data-field="nfs" data-row="0" data-fmt="int">—</b> NFs de venda autorizadas. A comissão a pagar, sobre o valor bruto das NFs, soma <b data-draw="valor" data-source="total" data-field="comissao" data-row="0" data-fmt="brl">—</b>, fora os <b data-draw="valor" data-source="total" data-field="comissao_ja_paga" data-row="0" data-fmt="brl">—</b> já pagos ao Fred sobre o crédito da BRODDO.</p>
-    <p class="b2b-meta">NFs emitidas de 01/01 a 26/11/2026 e autorizadas na SEFAZ (com XML no OMIE). Cada operação é a categoria da NF: 1.01.96 para POA e 1.01.03 para Florianópolis. Só contam CFOPs de venda (6.101 e 6.102). Recebimentos do OMIE, mais os registrados no Notion ou informados por você.</p>
+    <p class="b2b-meta">NFs emitidas de 01/01 a <span data-draw="corte" data-campo="corte" data-fmt="dma">26/11/2026</span> e autorizadas na SEFAZ (com XML no OMIE). Cada operação é a categoria da NF: 1.01.96 para POA e 1.01.03 para Florianópolis. Só contam CFOPs de venda (6.101 e 6.102). Recebimentos do OMIE, mais os registrados no Notion ou informados por você.</p>
   </header>
 
   <section class="b2b-section" id="operacoes" aria-labelledby="operacoes-h">
@@ -445,10 +445,10 @@
 
   <section class="b2b-page" id="operacao-poa" role="tabpanel" aria-labelledby="tab-operacao-poa" hidden>
     <header class="b2b-head">
-      <p class="b2b-eyebrow">Açaí Foodtech · Operação POA · até 26/11/2026</p>
+      <p class="b2b-eyebrow">Açaí Foodtech · Operação POA · até <span data-draw="corte" data-campo="corte" data-fmt="dma">26/11/2026</span></p>
       <h1 class="b2b-title">Operação POA</h1>
       <p class="b2b-lead">De <span data-draw="valor" data-source="poa_resumo" data-field="periodo" data-where="chave=tudo" data-fmt="text">—</span>, POA faturou <b data-draw="valor" data-source="poa_resumo" data-field="fat_total" data-where="chave=tudo" data-fmt="brl">—</b>: <b data-draw="valor" data-source="poa_resumo" data-field="fat_b2b" data-where="chave=tudo" data-fmt="brl">—</b> em NFs B2B e <b data-draw="valor" data-source="poa_resumo" data-field="fat_b2c" data-where="chave=tudo" data-fmt="brl">—</b> em B2C (Shopify, Pix e eventos, sem frete). No acerto, a Maçaix deve ao Trigo <b data-draw="valor" data-source="trigo_acerto" data-field="saldo" data-row="0" data-fmt="brl">—</b>.</p>
-      <p class="b2b-meta">Fontes: NFs e títulos do OMIE (posição de 26/11) · pedidos do Shopify (lidos em 27/11) · extrato do Mercado Pago · Notion.</p>
+      <p class="b2b-meta">Fontes: NFs e títulos do OMIE (posição de <span data-draw="corte" data-campo="corte" data-fmt="dm">26/11</span>) · pedidos do Shopify (até <span data-draw="corte" data-campo="corte" data-fmt="dm">26/11</span>) · extrato do Mercado Pago · Notion.</p>
     </header>
 
     <section class="b2b-section" id="poa-resumo" aria-labelledby="poa-resumo-h">
@@ -469,7 +469,7 @@
         <a class="b2b-card flp-hero-card flp-hero-acerto" href="#poa-acerto">
           <p class="flp-hero-label">Acerto com o Trigo</p>
           <p class="flp-hero-num" data-draw="valor" data-source="trigo_acerto" data-field="saldo" data-row="0" data-fmt="brl">—</p>
-          <p class="flp-hero-sub">a Maçaix deve ao Trigo · até 26/11, não muda com o período</p>
+          <p class="flp-hero-sub">a Maçaix deve ao Trigo · até <span data-draw="corte" data-campo="corte" data-fmt="dm">26/11</span>, não muda com o período</p>
           <dl class="flp-ac-lines">
             <div><dt>Comissões</dt><dd data-draw="valor" data-source="trigo_acerto" data-field="total" data-row="0" data-fmt="brl">—</dd></div>
             <div><dt>Já pago</dt><dd data-draw="valor" data-source="trigo_acerto" data-field="pago" data-row="0" data-fmt="brl">—</dd></div>
@@ -532,7 +532,7 @@
       <p class="b2b-note">B2B: NFs de venda autorizadas da categoria de POA (inutilizadas e a rejeitada ficam fora); lojas da mesma rede somadas. B2C: pedidos pagos do Shopify entregues no RS ou retirados (produtos com desconto, sem frete; os de MG são da praça de BH) e vendas de POA recebidas no Mercado Pago fora do Shopify (Pix direto e dias de evento). Desde jul/2025: a comissão do Trigo está em aberto desde então (Tiago, 27/11). Mês = data da NF ou do pedido. Ativo = comprou nos últimos 60 dias; novo = primeira compra no mês.</p>
     </section>
 
-    <div class="flp-divisor"><h2 class="b2b-h2">Acerto com o Trigo</h2><span class="b2b-chip">comissões desde jul/2025, saldo até 26/11/2026</span></div>
+    <div class="flp-divisor"><h2 class="b2b-h2">Acerto com o Trigo</h2><span class="b2b-chip">comissões desde jul/2025, saldo até <span data-draw="corte" data-campo="corte" data-fmt="dma">26/11/2026</span></span></div>
 
     <section class="b2b-section" id="poa-b2b-cli" aria-labelledby="poa-b2b-cli-h">
       <div class="b2b-section-head"><h3 class="b2b-h2 flp-sub-h" id="poa-b2b-cli-h">1. Vendas B2B por cliente</h3><span class="b2b-chip">NFs emitidas</span></div>
@@ -556,24 +556,24 @@
             <tbody data-draw="trigo-b2c-linhas"></tbody>
           </table>
         </div>
-        <p class="b2b-note">Comissão de 10% sobre o valor dos produtos, já com desconto e sem frete. Shopify de POA = pedidos pagos entregues no RS ou sem endereço (retirada); fora de POA: <span data-draw="valor" data-source="shopify_pracas" data-where="praca=BH" data-field="pedidos" data-fmt="int">—</span> pedidos entregues em MG (<span data-draw="valor" data-source="shopify_pracas" data-where="praca=BH" data-field="produtos" data-fmt="brl">—</span>), da praça de BH, e <span data-draw="valor" data-source="shopify_pracas" data-where="praca=Florianópolis" data-field="pedidos" data-fmt="int">—</span> entregues em SC (<span data-draw="valor" data-source="shopify_pracas" data-where="praca=Florianópolis" data-field="produtos" data-fmt="brl">—</span>, dez/2025). Fora também: 10 pedidos cancelados, 4 reembolsados, 3 com pagamento expirado e 3 de valor zero (teste). Entrega lançada como item do pedido (6 pedidos de dez/2025) conta como frete. Sem endereço conta como POA, inclusive #1275 e #1276, de clientes com cadastro em SC. Pix direto e eventos: vendas de POA recebidas no Mercado Pago fora do Shopify, no extrato de 26/11/2025 a 25/11/2026; confirmadas pelo Matheus e pelo Tiago (27/11). Pix sem nenhuma pista (8 entradas) ficaram fora. De jul a 25/11/2025 falta o extrato do Mercado Pago. Fonte: Shopify, lido em 27/11.</p>
+        <p class="b2b-note">Comissão de 10% sobre o valor dos produtos, já com desconto e sem frete. Shopify de POA = pedidos pagos entregues no RS ou sem endereço (retirada); fora de POA: <span data-draw="valor" data-source="shopify_pracas" data-where="praca=BH" data-field="pedidos" data-fmt="int">—</span> pedidos entregues em MG (<span data-draw="valor" data-source="shopify_pracas" data-where="praca=BH" data-field="produtos" data-fmt="brl">—</span>), da praça de BH, e <span data-draw="valor" data-source="shopify_pracas" data-where="praca=Florianópolis" data-field="pedidos" data-fmt="int">—</span> entregues em SC (<span data-draw="valor" data-source="shopify_pracas" data-where="praca=Florianópolis" data-field="produtos" data-fmt="brl">—</span>, dez/2025). Fora também: 10 pedidos cancelados, 4 reembolsados, 3 com pagamento expirado e 3 de valor zero (teste). Entrega lançada como item do pedido (6 pedidos de dez/2025) conta como frete. Sem endereço conta como POA, inclusive #1275 e #1276, de clientes com cadastro em SC. Pix direto e eventos: vendas de POA recebidas no Mercado Pago fora do Shopify, no extrato de <span data-draw="corte" data-campo="mp_ini" data-fmt="dma">26/11/2025</span> a <span data-draw="corte" data-campo="mp_fim" data-fmt="dma">25/11/2026</span>; confirmadas pelo Matheus e pelo Tiago (27/11). Pix sem nenhuma pista (8 entradas) ficaram fora. De jul a 25/11/2025 falta o extrato do Mercado Pago. Fonte: Shopify, até <span data-draw="corte" data-campo="corte" data-fmt="dm">26/11</span>.</p>
       </div>
     </section>
 
     <section class="b2b-section" id="poa-acerto" aria-labelledby="poa-acerto-h">
-      <div class="b2b-section-head"><h3 class="b2b-h2 flp-sub-h" id="poa-acerto-h">3. Total e acerto</h3><span class="b2b-chip">até 26/11</span></div>
+      <div class="b2b-section-head"><h3 class="b2b-h2 flp-sub-h" id="poa-acerto-h">3. Total e acerto</h3><span class="b2b-chip">até <span data-draw="corte" data-campo="corte" data-fmt="dm">26/11</span></span></div>
       <div class="b2b-card">
         <div class="b2b-scroll">
           <table class="b2b-table b2b-calc b2b-conta">
             <tbody data-draw="trigo-acerto-linhas"></tbody>
           </table>
         </div>
-        <p class="b2b-note">Fora da comissão: os dois Pix de R$ 120 ao Trigo pelo Mercado Pago (11/09 e 30/10) são reembolso de despesa (Tiago, 26/11). A confirmar: outros 3 Pix ao Trigo no Mercado Pago, 16/12/25 R$ 310, 20/12/25 R$ 92 e 30/07/26 R$ 100 (R$ 502); se forem comissão, saem do saldo.</p>
+        <p class="b2b-note">Fora da comissão: os dois Pix de R$ 120 ao Trigo pelo Mercado Pago (11/09 e 30/10) são reembolso de despesa (Tiago, 26/11). Os outros 3 Pix ao Trigo no Mercado Pago (16/12/25 R$ 310, 20/12/25 R$ 92 e 30/07/26 R$ 100) também não são comissão: nada foi pago desde jul/2025 (Tiago, 30/11).</p>
       </div>
     </section>
 
     <section class="b2b-section" id="poa-abertos" aria-labelledby="poa-abertos-h">
-      <div class="b2b-section-head"><h3 class="b2b-h2 flp-sub-h" id="poa-abertos-h">4. Em aberto</h3><span class="b2b-chip">títulos do OMIE em 26/11</span></div>
+      <div class="b2b-section-head"><h3 class="b2b-h2 flp-sub-h" id="poa-abertos-h">4. Em aberto</h3><span class="b2b-chip">títulos do OMIE em <span data-draw="corte" data-campo="corte" data-fmt="dm">26/11</span></span></div>
       <div class="b2b-card">
         <div class="b2b-scroll">
           <table class="b2b-table b2b-calc" data-source="abertos" data-row-key="nf">
@@ -581,17 +581,17 @@
             <tbody data-draw="abertos-linhas" data-ops="POA" data-nfs="0285"></tbody>
           </table>
         </div>
-        <p class="b2b-note">A comissão sobre esses valores já está no acerto, porque vale sobre o faturado. Vencido = parcela com vencimento antes de 26/11 e sem pagamento no OMIE.</p>
+        <p class="b2b-note">A comissão sobre esses valores já está no acerto, porque vale sobre o faturado. Vencido = parcela com vencimento antes de <span data-draw="corte" data-campo="corte" data-fmt="dm">26/11</span> e sem pagamento no OMIE.</p>
       </div>
     </section>
   </section>
 
   <section class="b2b-page" id="floripa" role="tabpanel" aria-labelledby="tab-floripa" hidden>
     <header class="b2b-head">
-      <p class="b2b-eyebrow">Açaí Foodtech · Operação Florianópolis · até 26/11/2026</p>
+      <p class="b2b-eyebrow">Açaí Foodtech · Operação Florianópolis · até <span data-draw="corte" data-campo="corte" data-fmt="dma">26/11/2026</span></p>
       <h1 class="b2b-title">Operação Florianópolis</h1>
       <p class="b2b-lead">De <span data-draw="valor" data-source="floripa_resumo" data-field="periodo" data-where="chave=tudo" data-fmt="text">—</span>, Florianópolis faturou <b data-draw="valor" data-source="floripa_resumo" data-field="fat_total" data-where="chave=tudo" data-fmt="brl">—</b>: <b data-draw="valor" data-source="floripa_resumo" data-field="fat_b2b" data-where="chave=tudo" data-fmt="brl">—</b> em B2B e <b data-draw="valor" data-source="floripa_resumo" data-field="fat_b2c" data-where="chave=tudo" data-fmt="brl">—</b> em B2C. No acerto, <b data-draw="valor" data-source="b2c_resumo" data-field="saldo_quem" data-row="0" data-fmt="text">—</b> <b data-draw="valor" data-source="b2c_resumo" data-field="saldo_abs" data-row="0" data-fmt="brl">—</b>.</p>
-      <p class="b2b-meta">Conta só o que tem pagamento no Mercado Pago, NF emitida ou venda lançada por escrito no grupo; áudio só explica. Fontes: grupo Estoque Floripa Maçaix · extrato Mercado Pago 01/08–25/11 · NFs OMIE · Notion.</p>
+      <p class="b2b-meta">Conta só o que tem pagamento no Mercado Pago, NF emitida ou venda lançada por escrito no grupo; áudio só explica. Fontes: grupo Estoque Floripa Maçaix · extrato do Mercado Pago até <span data-draw="corte" data-campo="mp_fim" data-fmt="dm">25/11</span> · NFs OMIE · Notion.</p>
     </header>
 
     <section class="b2b-section" id="floripa-resumo" aria-labelledby="floripa-resumo-h">
@@ -612,7 +612,7 @@
         <a class="b2b-card flp-hero-card flp-hero-acerto" href="#floripa-acerto">
           <p class="flp-hero-label">Acerto com o Fred</p>
           <p class="flp-hero-num" data-draw="valor" data-source="b2c_resumo" data-field="saldo_abs" data-row="0" data-fmt="brl">—</p>
-          <p class="flp-hero-sub"><span data-draw="valor" data-source="b2c_resumo" data-field="saldo_quem" data-row="0" data-fmt="text">—</span> · até 26/11, não muda com o período</p>
+          <p class="flp-hero-sub"><span data-draw="valor" data-source="b2c_resumo" data-field="saldo_quem" data-row="0" data-fmt="text">—</span> · até <span data-draw="corte" data-campo="corte" data-fmt="dm">26/11</span>, não muda com o período</p>
           <dl class="flp-ac-lines">
             <div><dt>Dinheiro da Maçaix com o Fred</dt><dd data-draw="valor" data-source="b2c_resumo" data-field="com_fred" data-row="0" data-fmt="brl">—</dd></div>
             <div><dt>Comissões do Fred</dt><dd data-draw="valor" data-source="b2c_resumo" data-field="comissao_total" data-row="0" data-fmt="brl">—</dd></div>
@@ -675,7 +675,7 @@
       <p class="b2b-note">B2B: NFs de venda autorizadas da categoria de Florianópolis, BRODDO incluída (as NFs consomem o crédito antecipado); a NF 0236 da Eat Kitchen (julho) está na categoria de POA. B2C: vendas pagas no Mercado Pago ou lançadas no grupo, pela data do pagamento; fora o casamento e o Pix pessoal antigo do Fred, sem detalhe de venda. A venda mista de 14/11 (R$ 500) entra no total, mas não no preço por SKU. Ativo = comprou nos últimos 60 dias; novo = primeira compra no mês.</p>
     </section>
 
-    <div class="flp-divisor"><h2 class="b2b-h2">Acerto com o Fred</h2><span class="b2b-chip">comissões e saldo até 26/11</span></div>
+    <div class="flp-divisor"><h2 class="b2b-h2">Acerto com o Fred</h2><span class="b2b-chip">comissões e saldo até <span data-draw="corte" data-campo="corte" data-fmt="dm">26/11</span></span></div>
 
     <section class="b2b-section" id="floripa-b2b" aria-labelledby="floripa-b2b-h">
       <div class="b2b-section-head"><h3 class="b2b-h2 flp-sub-h" id="floripa-b2b-h">1. Vendas B2B por cliente</h3><span class="b2b-chip">NFs emitidas</span></div>
@@ -704,7 +704,7 @@
     </section>
 
     <section class="b2b-section" id="floripa-acerto" aria-labelledby="floripa-acerto-h">
-      <div class="b2b-section-head"><h3 class="b2b-h2 flp-sub-h" id="floripa-acerto-h">3. Total e acerto</h3><span class="b2b-chip">até 26/11</span></div>
+      <div class="b2b-section-head"><h3 class="b2b-h2 flp-sub-h" id="floripa-acerto-h">3. Total e acerto</h3><span class="b2b-chip">até <span data-draw="corte" data-campo="corte" data-fmt="dm">26/11</span></span></div>
       <div class="b2b-card">
         <div class="b2b-scroll">
           <table class="b2b-table b2b-calc b2b-conta">
@@ -839,8 +839,15 @@
   window.b2bPraca = (uf) => (uf === 'RS' || !uf ? 'POA' : uf === 'MG' ? 'BH' : uf === 'SC' ? 'Florianópolis' : 'Outra');
 
   // Funções comuns aos resumos das operações (campos simples: o painel não passa listas aninhadas)
+  // Data de corte do fechamento: o último dia que entra (Tiago, 30/11/2026: o fechamento é no dia 1 e cobre o mês anterior
+  // inteiro), e o período dos extratos do Mercado Pago. É o que muda a cada fechamento; as datas da página saem daqui.
+  window.b2bCorte = { corte: '2026-11-26', mp_ini: '2025-11-26', mp_fim: '2026-11-25' };
+  dash.draw('corte', (el) => {
+    const v = window.b2bCorte[el.dataset.campo || 'corte'];
+    el.textContent = v.slice(8, 10) + '/' + v.slice(5, 7) + (el.dataset.fmt === 'dma' ? '/' + v.slice(0, 4) : '');
+  });
   window.b2bOp = {
-    hoje: '2026-11-26',
+    hoje: window.b2bCorte.corte,
     itensB2B(op, nfs, itens) {
       const curto = { MX01: '5L', MX02: '2L', MX03: '500ml', PRD00001: '240ml', P0006222: 'Pote vazio 500ml', P0240: 'Pote vazio 240ml', PB02: '5L Premium', PO01: 'Polpa' };
       const out = [];
@@ -858,7 +865,7 @@
     },
     resumo(v, it) {
       const r = (x) => (x == null || !isFinite(x) ? null : Math.round(x * 100) / 100);
-      const corte = '2026-09-27';
+      const corte = window.b2bOp.maisDias(window.b2bOp.hoje, -60);   // ativo = comprou nos últimos 60 dias
       const b2b = v.filter((x) => x.canal === 'B2B'), b2c = v.filter((x) => x.canal === 'B2C');
       const lit = (xs) => d3.sum(xs, (x) => +x.litros), fat = (xs) => d3.sum(xs, (x) => x.valor);
       // preço por litro: só itens de açaí com valor próprio (sem potes vazios e sem a venda B2C mista)

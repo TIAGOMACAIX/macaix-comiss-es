@@ -4,6 +4,7 @@
 //   node painel/teste/painel.js png operacao-poa [periodo]   → saida/painel/operacao-poa[-periodo].png
 //   node painel/teste/painel.js pdf operacao-poa              → saida/painel/operacao-poa.pdf (só a aba; sem os termos do Fred)
 // periodo: tudo, u1, u3, u6, u9, u12 ou AAAA-MM. Imprime os erros de cálculo e de desenho ("ERR []" = nenhum).
+// CALCS=trigo_acerto,b2c_resumo imprime essas contas do painel (para conferir o acerto).
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const RAIZ = path.resolve(__dirname, '..', '..');
@@ -61,6 +62,7 @@ window.dash = { colors: ['#257de0', '#f47230', '#00b894', '#f2a600'], setLink: (
     document.head.append(st);
   }, PAGE);
   await p.evaluate(() => document.fonts.ready);
+  for (const c of (process.env.CALCS || '').split(',').filter(Boolean)) console.log(c, JSON.stringify(await p.evaluate((c) => dash.data(c).data, c)));
   console.log('ERR', JSON.stringify(await p.evaluate(() => window.__errors)));
   const nome = path.join(saida, PAGE + (MES ? '-' + MES : ''));
   if (MODO === 'pdf') {

@@ -1,12 +1,14 @@
 """Tudo o que foi informado no grupo do WhatsApp "Estoque Floripa Maçaix" (saídas de produto e cobranças), cruzado com o
-extrato do Mercado Pago da Açaí Foodtech (01/08 a 25/11/2026) pelo ID da operação. Vira a base "b2c_floripa" do painel.
-Entrada: saida/mp_2026-08-01_a_2026-11-25.json (ler_extrato_mp.py) e dados/tabelas/grupo_floripa.json (a leitura manual
+extrato do Mercado Pago da Açaí Foodtech pelo ID da operação. Vira a base "b2c_floripa" do painel.
+Entrada: saida/mp_movimentos.json (ler_extrato_mp.py) e dados/tabelas/grupo_floripa.json (a leitura manual
 das mensagens e fotos: uma linha por item informado, com a fonte; tem nomes de clientes, por isso fica fora do git).
 Saída: saida/grupo_floripa.json."""
 import json, re
 from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
-mov = {m["id"]: m for m in json.load(open(RAIZ / "saida/mp_2026-08-01_a_2026-11-25.json"))}
+mov = {}
+for m in json.load(open(RAIZ / "saida/mp_movimentos.json")):
+    if m["valor"] > 0: mov.setdefault(m["id"], m)   # o crédito da operação
 TAXA_B2C = 20  # comissão B2C do Fred, sobre o valor bruto (conta do Fred em 09/11/2026, aprovada pelo Tiago); casa: Notion › Parceiros
 T = json.load(open(RAIZ / "dados/tabelas/grupo_floripa.json", encoding="utf-8"))
 L = [tuple(x) for x in T["linhas"]]   # (informado_em, data, tipo, cliente, produtos, valor, id no extrato, pagamento/NF, observação, fonte)

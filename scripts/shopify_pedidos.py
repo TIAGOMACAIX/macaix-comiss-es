@@ -1,10 +1,10 @@
 """Pedidos do Shopify (loja maçaix) desde 01/07/2025: um por linha, e os itens de cada pedido.
 Tiago, 27/11/2026: a comissão do Trigo está em aberto desde jul/2025.
-Entrada: dados/brutos/shopify/pedidos_2025.json e pedidos_2026.json, respostas da API Admin do Shopify (conector do Shopify,
+Entrada: dados/brutos/shopify/pedidos_*.json (um por ano: pedidos_2025.json, pedidos_2026.json...), respostas da API Admin do Shopify (conector do Shopify,
 consulta orders com query "created_at:>=AAAA-MM-DDT03:00:00Z created_at:<AAAA-MM-DDT03:00:00Z", 50 por página; campos: name
 createdAt cancelledAt test displayFinancialStatus paymentGatewayNames customer{displayName} shippingAddress{city provinceCode}
 subtotalPriceSet totalDiscountsSet totalShippingPriceSet totalPriceSet totalRefundedSet currentTotalPriceSet discountCodes
-lineItems{name quantity currentQuantity originalUnitPriceSet discountedTotalSet}), gravadas como {"data":{"orders":{"nodes":[...]}}}.
+lineItems{name quantity currentQuantity originalUnitPriceSet discountedTotalSet}), gravadas como {"data":{"orders":{"nodes":[...]}}}. O mesmo pedido em dois arquivos: vale o do arquivo de nome maior.
 Saída: saida/shopify_pedidos.json e saida/shopify_itens.json.
 Datas no fuso da loja (-03). Situação: Pago, Reembolsado, Expirado (pagamento não concluído) ou Cancelado.
 Produtos = subtotal do pedido depois dos descontos, sem frete; é a base da comissão de 10% do Trigo (Tiago, 26/11/2026).
@@ -14,7 +14,9 @@ import json
 from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 from datetime import datetime, timedelta
-raw = [n for a in ("pedidos_2025", "pedidos_2026") for n in json.load(open(RAIZ / f"dados/brutos/shopify/{a}.json"))["data"]["orders"]["nodes"]]
+raw = list({n["name"]: n for f in sorted((RAIZ / "dados/brutos/shopify").glob("pedidos_*.json"))
+             for n in json.load(open(f))["data"]["orders"]["nodes"]}.values())
+raw.sort(key=lambda n: n["createdAt"])
 m = lambda x, k: round(float(x[k]["shopMoney"]["amount"]), 2) if x.get(k) else 0.0
 TAM = [("5L", 5, "MX01"), ("2L", 2, "MX02"), ("500ml", 0.5, "MX03"), ("240ml", 0.24, "PRD00001")]
 pedidos, itens = [], []
