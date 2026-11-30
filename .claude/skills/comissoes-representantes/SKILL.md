@@ -41,10 +41,9 @@ Montar uma lista curta, com data, valor, pagador e a pista de cada item, e esper
 - Pix direto sem pedido no Shopify. Em 27/11/2026 o Tiago aprovou como venda B2C do Matheus os que tinham pista (cliente do Shopify em POA, cadastro no Shopify, valor igual a total de carrinho) e deixou fora os sem pista, salvo os que aprovou um a um.
 - Dias de evento (4 ou mais entradas de até R$ 90 no mesmo dia).
 - Entrada do Mercado Pago sem venda no grupo de Florianópolis.
-- Pedido do Shopify entregue em SC: a quem cabe a comissão ainda não foi decidido.
 - Qualquer regra nova, qualquer mudança de estrutura no Notion e qualquer envio ou pagamento.
 
-Regras já decididas, que eu aplico sem perguntar: o pedido do Shopify vai pela praça da entrega, e entregue no RS ou sem endereço é de POA (Tiago, 27/11/2026); a comissão é sobre o faturado, mesmo com parcela a vencer (Tiago, 26/11/2026).
+Regras já decididas, que eu aplico sem perguntar: o pedido do Shopify vai pela praça da entrega: entregue no RS ou sem endereço é de POA (Tiago, 27/11/2026); entregue em SC é do Fred (Tiago, 30/11/2026); a comissão é sobre o faturado, mesmo com parcela a vencer (Tiago, 26/11/2026).
 
 ## 5. Atualizar
 1. Painel: testar e publicar como diz `painel/README.md`, com a data de corte do mês.
