@@ -26,4 +26,4 @@ Artefato: https://claude.ai/artifact/XMP1y32ySjLQmSiE15WQUt. A página é `paine
 O artefato entrega campo aninhado (lista ou objeto) como texto: toda saída de `dash.calc` tem de ser plana. O teste faz o mesmo, então o que passa no teste passa no artefato.
 
 ## PDF para um representante
-`node painel/teste/painel.js pdf operacao-poa` grava `saida/painel/operacao-poa.pdf`: só a aba, sem a barra de abas, sem as dicas de clique e sem os termos do Fred. Vai para o representante só com o "vai" do Tiago.
+`node painel/teste/painel.js pdf operacao-poa 2026-11` (ou `floripa`) grava `saida/painel/operacao-poa-2026-11.pdf`: só a aba, com o resumo do mês pedido, sem a barra de abas, sem as dicas de clique e, no de POA, sem os termos do Fred. O acerto sai sempre até a data de corte. Tabela mais larga que a página encolhe até caber. Vai para o representante só com o "vai" do Tiago.

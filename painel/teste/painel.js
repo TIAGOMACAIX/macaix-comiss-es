@@ -60,7 +60,14 @@ window.dash = { colors: ['#257de0', '#f47230', '#00b894', '#f2a600'], setLink: (
     const st = document.createElement('style');
     st.textContent = '@page { size: A4; margin: 10mm; } html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .b2b-card, tr, .flp-top, .b2b-section-head, h2, h3 { break-inside: avoid; } .b2b-section-head, h2, h3 { break-after: avoid; }';
     document.head.append(st);
-  }, PAGE);
+    // tabela mais larga que o cartão: no papel não há rolagem, então ela encolhe até caber (a largura de 1280 px é a do A4 com scale 0.56)
+    const enc = [];
+    document.querySelectorAll('#' + PAGE + ' .b2b-scroll').forEach((s) => {
+      const t = s.firstElementChild;
+      if (t && s.scrollWidth > s.clientWidth + 1) { const z = s.clientWidth / s.scrollWidth; t.style.zoom = z.toFixed(3); enc.push((t.dataset.source || t.querySelector('tbody')?.dataset.draw || '?') + ' ' + Math.round(z * 100) + '%'); }
+    });
+    return enc;
+  }, PAGE).then((enc) => enc && enc.length && console.log('encolhidas', enc.join(', ')));
   await p.evaluate(() => document.fonts.ready);
   for (const c of (process.env.CALCS || '').split(',').filter(Boolean)) console.log(c, JSON.stringify(await p.evaluate((c) => dash.data(c).data, c)));
   console.log('ERR', JSON.stringify(await p.evaluate(() => window.__errors)));
