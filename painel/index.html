@@ -841,7 +841,7 @@
   // Funções comuns aos resumos das operações (campos simples: o painel não passa listas aninhadas)
   // Data de corte do fechamento: o último dia que entra (Tiago, 30/11/2026: o fechamento é no dia 1 e cobre o mês anterior
   // inteiro), e o período dos extratos do Mercado Pago. É o que muda a cada fechamento; as datas da página saem daqui.
-  window.b2bCorte = { corte: '2026-11-26', mp_ini: '2025-11-26', mp_fim: '2026-11-25' };
+  window.b2bCorte = { corte: '2026-11-30', mp_ini: '2025-11-26', mp_fim: '2026-11-30' };
   dash.draw('corte', (el) => {
     const v = window.b2bCorte[el.dataset.campo || 'corte'];
     el.textContent = v.slice(8, 10) + '/' + v.slice(5, 7) + (el.dataset.fmt === 'dma' ? '/' + v.slice(0, 4) : '');

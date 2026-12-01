@@ -2,13 +2,14 @@
 Decisões do Tiago em 27/11/2026 (registro no Notion › Decisões):
 - Pix de POA confirmados (dados/tabelas/mp_fora_grupo.json) entram com o bruto do e-mail do Mercado Pago.
 - Pix direto sem pedido no Shopify: entra todo pagador com pista (cliente do Shopify em POA, cadastro no Shopify, valor igual
-  a total de carrinho); os sem pista são "outras coisas" e ficam fora, salvo os aprovados um a um pelo Tiago.
+  a total de carrinho); os sem pista são "outras coisas" e ficam fora, salvo os aprovados um a um pelo Tiago. O pagador
+  que o Tiago deixou em dúvida não entra nem sai: aparece como dúvida em Florianópolis (mp_fora_grupo.py).
 - Dias de evento entram inteiros, um registro por dia.
 - A comissão do Trigo está em aberto desde jul/2025; este extrato cobre só de 26/11/2025 em diante.
 Valor da venda: Pix = valor recebido (Pix na chave não tem tarifa). Cartão nos eventos: valor recebido; o bruto não está no
 extrato nem no Gmail.
 Entrada: saida/conciliacao.json, dados/tabelas/mp_fora_grupo.json e dados/tabelas/b2c_poa_mp.json (pagadores com pista, fora e
-aprovados; dias de evento; tem nomes, por isso fica fora do git).
+aprovados, em dúvida; dias de evento; tem nomes, por isso fica fora do git).
 Saída: saida/b2c_poa_mp.json."""
 import json, re
 from collections import defaultdict, Counter
@@ -18,6 +19,7 @@ conc = json.load(open(RAIZ / "saida/conciliacao.json"))["entradas"]
 fora = json.load(open(RAIZ / "dados/tabelas/mp_fora_grupo.json", encoding="utf-8"))   # ID → destino, bruto, comprador, observação
 T = json.load(open(RAIZ / "dados/tabelas/b2c_poa_mp.json", encoding="utf-8"))
 PISTA, FORA, APROVADO, EVENTOS = T["pista"], set(T["fora"]), T["sem_pista_aprovado"], T["eventos"]
+DUVIDA = set(T.get("duvida", []))
 nome = lambda s: re.sub(r"^(Transferência Pix recebida|Pix recebido)\s*", "", s).strip().upper()
 MIN = {"de", "da", "do", "dos", "das"}
 tit = lambda s: " ".join(w.lower() if w.lower() in MIN else w.capitalize() for w in s.split())
@@ -31,6 +33,7 @@ for e in conc:
     elif e["grupo"] == "Pix direto sem pedido":
         n = nome(e["descricao"])
         if n in FORA: fora_lista.append(n); continue
+        if n in DUVIDA: continue
         if n not in PISTA: raise SystemExit("sem decisão: " + n)
         rows.append({"data": e["data"], "mp_id": e["id"], "tipo": "Pix", "cliente": tit(n), "chave": tit(n), "vendas": 1,
                      "recebido": e["valor"], "valor": e["valor"], "pista": APROVADO[n]["pista"] if n in APROVADO and e["valor"] != APROVADO[n]["excecao_valor"] else PISTA[n], "observacao": "Pix direto sem pedido no Shopify; venda de POA (Tiago, 27/11)"})
