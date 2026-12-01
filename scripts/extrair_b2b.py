@@ -7,7 +7,7 @@ Saída: saida/nfs.json, itens.json, titulos.json, taxas.json, notion_fin.json, m
 Período: B2B_INICIO e B2B_FIM (padrão 01/01/2026 a 26/11/2026). Para POA de jul–dez/2025 (Tiago, 27/11/2026: a comissão do
 Trigo está em aberto desde jul/2025): B2B_INICIO=01/07/2025 B2B_FIM=31/12/2025 B2B_SUFIXO=_2025 B2B_OPERACOES=POA, que grava
 só saida/nfs_2025.json, itens_2025.json e titulos_2025.json, com as NFs de POA."""
-import json, os, sys, time, datetime as dt, urllib.request, urllib.error
+import html, json, os, sys, time, datetime as dt, urllib.request, urllib.error
 from collections import defaultdict
 import openpyxl
 
@@ -93,6 +93,9 @@ iso = lambda s: dt.datetime.strptime(s, "%d/%m/%Y").date().isoformat() if s else
 
 nfs = paginas("produtos/nfconsultar/", "ListarNF", {"apenas_importado_api": "N", "dEmiInicial": INICIO, "dEmiFinal": FIM}, "nfCadastro")
 clientes = {c["codigo_cliente_omie"]: c for c in paginas("geral/clientes/", "ListarClientes", {"apenas_importado_api": "N"}, "clientes_cadastro", rpp=50)}
+for c in clientes.values():   # o OMIE devolve nomes com entidade HTML ("Sabor &amp; Saúde")
+    for k in ("nome_fantasia", "razao_social"):
+        if c.get(k): c[k] = html.unescape(c[k])
 vendedores = {v["codigo"]: v for v in call("geral/vendedores/", "ListarVendedores", {"pagina": 1, "registros_por_pagina": 100})["cadastro"]}
 cr = paginas("financas/contareceber/", "ListarContasReceber", {"apenas_importado_api": "N", "filtrar_por_emissao_de": INICIO, "filtrar_por_emissao_ate": "31/12/2026"}, "conta_receber_cadastro", rpp=200)
 mov = paginas("financas/mf/", "ListarMovimentos", {"dDtEmisDe": INICIO, "dDtEmisAte": "31/12/2026"}, "movimentos", rpp=500, pag="nPagina", reg="nRegPorPagina", tot="nTotPaginas")
@@ -169,7 +172,7 @@ for n in sorted(escopo, key=lambda n: n["ide"]["nNF"]):
     acai = sum(v for c, q, u, v in itens if c in LITROS)
     linhas_nf.append({
         "nf": nf[-4:], "operacao": op, "categoria": cat, "emissao": iso(n["ide"]["dEmi"]),
-        "cliente": cli.get("nome_fantasia") or n["nfDestInt"]["cRazao"], "rede": rede_de(codcli, cli.get("nome_fantasia") or n["nfDestInt"]["cRazao"]),
+        "cliente": cli.get("nome_fantasia") or html.unescape(n["nfDestInt"]["cRazao"]), "rede": rede_de(codcli, cli.get("nome_fantasia") or html.unescape(n["nfDestInt"]["cRazao"])),
         "cidade": cli.get("cidade"), "uf": cli.get("estado"),
         "cfop": "/".join(cfops), "venda": "Sim" if venda else "Não",
         "valor_nf": n["total"]["ICMSTot"]["vNF"], "valor_acai": round(acai, 2),
